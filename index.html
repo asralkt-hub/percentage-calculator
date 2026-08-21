@@ -3,156 +3,144 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بوابة الأدوات الذكية - مجموعة أدوات مجانية</title>
-    <meta name="description" content="بوابة أدوات مجانية: حاسبة النسبة المئوية، عداد النص، محول عملات بأسعار حقيقية، مولد كلمات مرور، ومحول الطول.">
+    <title>بوابة الأدوات الذكية | مجموعة أدوات متكاملة</title>
+    <meta name="description" content="بوابة الأدوات الذكية: حاسبات، محولات، مولدات، وأدوات يومية مجانية. حاسبة النسبة، محول العملات، حاسبة العمر، والمزيد.">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-        body { background: #f4f6f9; padding: 20px; direction: rtl; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
-        .container { max-width: 820px; margin: auto; background: white; padding: 30px; border-radius: 28px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); width: 100%; }
-        h1 { font-size: 28px; color: #1e293b; border-right: 5px solid #4f46e5; padding-right: 15px; margin-bottom: 8px; }
-        .sub { color: #64748b; margin-bottom: 25px; font-size: 15px; }
-        .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; }
-        .tabs button { padding: 10px 18px; border: none; border-radius: 40px; background: #f1f5f9; color: #334155; font-weight: 600; cursor: pointer; transition: 0.3s; font-size: 14px; }
-        .tabs button.active { background: #4f46e5; color: white; box-shadow: 0 4px 10px rgba(79,70,229,0.3); }
-        .tool { display: none; animation: fade 0.3s ease; }
+        body { background: linear-gradient(145deg, #f0f4ff 0%, #e8edf5 100%); min-height: 100vh; padding: 20px; display: flex; justify-content: center; align-items: center; direction: rtl; }
+        .container { max-width: 900px; width: 100%; background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 48px; padding: 30px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15); border: 1px solid rgba(255,255,255,0.5); }
+        .header { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; flex-wrap: wrap; }
+        .header h1 { font-size: 32px; background: linear-gradient(135deg, #4f46e5, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .header span { font-size: 32px; }
+        .sub { color: #475569; margin-bottom: 25px; font-size: 16px; border-right: 3px solid #4f46e5; padding-right: 15px; }
+        .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 2px solid rgba(79,70,229,0.1); }
+        .tabs button { padding: 12px 22px; border: none; border-radius: 60px; background: #f1f5f9; color: #334155; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .tabs button:hover { background: #e2e8f0; transform: translateY(-2px); }
+        .tabs button.active { background: #4f46e5; color: white; box-shadow: 0 8px 20px rgba(79,70,229,0.3); }
+        .tools-grid { display: block; }
+        .tool { display: none; animation: fadeIn 0.4s ease; background: white; padding: 25px; border-radius: 28px; box-shadow: 0 8px 25px rgba(0,0,0,0.04); border: 1px solid #f1f5f9; }
         .tool.active { display: block; }
-        @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .input-group { margin-bottom: 15px; }
-        .input-group label { display: block; font-weight: 600; color: #0f172a; margin-bottom: 5px; font-size: 14px; }
-        .input-group input, .input-group select, .input-group textarea { width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 14px; font-size: 16px; transition: 0.3s; background: white; }
-        .input-group input:focus, .input-group select:focus, .input-group textarea:focus { border-color: #4f46e5; outline: none; }
-        .btn { background: #4f46e5; color: white; border: none; padding: 14px; width: 100%; border-radius: 14px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; }
-        .btn:hover { background: #4338ca; transform: scale(0.98); }
-        .result-box { background: #f8fafc; padding: 18px; border-radius: 16px; margin-top: 20px; text-align: center; border: 2px dashed #cbd5e0; }
-        .result-box span { font-size: 26px; font-weight: 800; color: #4f46e5; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .input-group { margin-bottom: 18px; }
+        .input-group label { display: block; font-weight: 600; color: #0f172a; margin-bottom: 6px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+        .input-group input, .input-group select, .input-group textarea { width: 100%; padding: 14px 16px; border: 2px solid #e2e8f0; border-radius: 18px; font-size: 16px; transition: all 0.2s; background: #fafcff; }
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus { border-color: #4f46e5; outline: none; box-shadow: 0 0 0 4px rgba(79,70,229,0.1); background: white; }
+        .btn { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; border: none; padding: 15px; width: 100%; border-radius: 60px; font-size: 18px; font-weight: 700; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 14px rgba(79,70,229,0.25); }
+        .btn:hover { transform: scale(0.98); box-shadow: 0 6px 20px rgba(79,70,229,0.4); }
+        .btn:active { transform: scale(0.95); }
+        .result-box { background: #f8fafc; padding: 20px; border-radius: 20px; margin-top: 20px; text-align: center; border: 2px dashed #e2e8f0; transition: 0.3s; }
+        .result-box:hover { border-color: #4f46e5; background: #fafcff; }
+        .result-box span { font-size: 28px; font-weight: 800; color: #4f46e5; word-break: break-all; }
         .result-box .sub-info { font-size: 14px; color: #64748b; margin-top: 8px; }
-        .ad-place { min-height: 80px; background: #f1f5f9; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #94a3b8; margin: 20px 0; border: 1px dashed #cbd5e0; font-size: 14px; }
-        .footer { text-align: center; color: #94a3b8; font-size: 12px; margin-top: 20px; }
-        @media (max-width: 600px) { .container { padding: 18px; } .tabs button { font-size: 12px; padding: 8px 12px; } }
+        .ad-place { min-height: 90px; background: #f1f5f9; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #94a3b8; margin: 25px 0 15px 0; border: 1px dashed #cbd5e0; font-size: 14px; }
+        .footer { text-align: center; color: #94a3b8; font-size: 13px; margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 20px; }
+        @media (max-width: 700px) { .container { padding: 18px; } .header h1 { font-size: 24px; } .tabs button { font-size: 12px; padding: 10px 16px; } .tool { padding: 18px; } }
     </style>
 </head>
 <body>
 <div class="container">
-    <h1>🧰 بوابة الأدوات الذكية</h1>
-    <p class="sub">5 أدوات مجانية في مكان واحد لخدمتك اليومية</p>
+    <div class="header">
+        <span>🧰</span>
+        <h1>بوابة الأدوات الذكية</h1>
+    </div>
+    <p class="sub">8 أدوات مجانية احترافية في مكان واحد - مصممة لتخدمك يومياً</p>
 
     <div class="tabs">
-        <button class="active" onclick="showTool('tab1')">📊 نسبة مئوية</button>
-        <button onclick="showTool('tab2')">🔤 عداد النص</button>
-        <button onclick="showTool('tab3')">💱 محول عملات</button>
-        <button onclick="showTool('tab4')">🔑 مولد كلمات</button>
-        <button onclick="showTool('tab5')">📏 محول طول</button>
+        <button class="active" onclick="showTool('tab1')">📊 نسبة</button>
+        <button onclick="showTool('tab2')">✍️ عداد</button>
+        <button onclick="showTool('tab3')">💱 عملات</button>
+        <button onclick="showTool('tab4')">🔑 كلمات</button>
+        <button onclick="showTool('tab5')">📏 وحدات</button>
+        <button onclick="showTool('tab6')">🎂 العمر</button>
+        <button onclick="showTool('tab7')">📅 فرق تاريخ</button>
+        <button onclick="showTool('tab8')">📄 لوريم</button>
     </div>
 
-    <!-- الأداة 1: النسبة المئوية -->
-    <div id="tab1" class="tool active">
-        <div class="input-group"><label>🔢 الرقم الجزئي</label><input type="number" id="p_part" placeholder="مثال: 50"></div>
-        <div class="input-group"><label>📊 الرقم الكلي</label><input type="number" id="p_total" placeholder="مثال: 200"></div>
-        <button class="btn" onclick="calcPercent()">احسب النسبة</button>
-        <div class="result-box">الناتج: <span id="p_result">0%</span></div>
-    </div>
-
-    <!-- الأداة 2: عداد النص -->
-    <div id="tab2" class="tool">
-        <div class="input-group"><label>✍️ أدخل النص هنا</label><textarea id="text_area" rows="4" style="width:100%; padding:12px; border-radius:14px; border:2px solid #e2e8f0; font-size:16px;" placeholder="اكتب أو الصق النص..."></textarea></div>
-        <button class="btn" onclick="countText()">احسب الحروف والكلمات</button>
-        <div class="result-box">عدد الحروف: <span id="char_count">0</span> | عدد الكلمات: <span id="word_count">0</span></div>
-    </div>
-
-    <!-- الأداة 3: محول العملات (جميع العملات) -->
-    <div id="tab3" class="tool">
-        <div class="input-group"><label>💰 المبلغ</label><input type="number" id="amount" placeholder="مثال: 100" value="1"></div>
-        <div class="input-group"><label>🇺🇳 من العملة (اكتب الرمز)</label><input type="text" id="from_currency" placeholder="مثال: USD, SAR, EGP" value="USD" list="currency_list"></div>
-        <div class="input-group"><label>🇺🇳 إلى العملة (اكتب الرمز)</label><input type="text" id="to_currency" placeholder="مثال: AED, EUR, JPY" value="SAR" list="currency_list"></div>
-        <button class="btn" onclick="convertCurrencyLive()">🔄 حوّل الآن</button>
-        <div class="result-box" id="currency_result">
-            الناتج: <span id="converted_amount">0.00</span>
-            <div class="sub-info" id="rate_info"></div>
+    <div class="tools-grid">
+        <!-- 1. النسبة المئوية -->
+        <div id="tab1" class="tool active">
+            <div class="input-group"><label>🔢 الرقم الجزئي</label><input type="number" id="p_part" placeholder="مثال: 50"></div>
+            <div class="input-group"><label>📊 الرقم الكلي</label><input type="number" id="p_total" placeholder="مثال: 200"></div>
+            <button class="btn" onclick="calcPercent()">احسب النسبة</button>
+            <div class="result-box">الناتج: <span id="p_result">0%</span></div>
         </div>
-        <!-- قائمة الاقتراحات لأشهر العملات (مع إمكانية كتابة أي رمز آخر) -->
-        <datalist id="currency_list">
-            <option value="USD">🇺🇸 دولار أمريكي</option>
-            <option value="EUR">🇪🇺 يورو</option>
-            <option value="GBP">🇬🇧 جنيه إسترليني</option>
-            <option value="SAR">🇸🇦 ريال سعودي</option>
-            <option value="AED">🇦🇪 درهم إماراتي</option>
-            <option value="KWD">🇰🇼 دينار كويتي</option>
-            <option value="BHD">🇧🇭 دينار بحريني</option>
-            <option value="QAR">🇶🇦 ريال قطري</option>
-            <option value="OMR">🇴🇲 ريال عماني</option>
-            <option value="EGP">🇪🇬 جنيه مصري</option>
-            <option value="JOD">🇯🇴 دينار أردني</option>
-            <option value="MAD">🇲🇦 درهم مغربي</option>
-            <option value="DZD">🇩🇿 دينار جزائري</option>
-            <option value="TND">🇹🇳 دينار تونسي</option>
-            <option value="IQD">🇮🇶 دينار عراقي</option>
-            <option value="YER">🇾🇪 ريال يمني</option>
-            <option value="SYP">🇸🇾 ليرة سورية</option>
-            <option value="LBP">🇱🇧 ليرة لبنانية</option>
-            <option value="ILS">🇮🇱 شيكل إسرائيلي</option>
-            <option value="TRY">🇹🇷 ليرة تركية</option>
-            <option value="IRR">🇮🇷 ريال إيراني</option>
-            <option value="INR">🇮🇳 روبية هندية</option>
-            <option value="PKR">🇵🇰 روبية باكستانية</option>
-            <option value="CNY">🇨🇳 يوان صيني</option>
-            <option value="JPY">🇯🇵 ين ياباني</option>
-            <option value="KRW">🇰🇷 وون كوري</option>
-            <option value="RUB">🇷🇺 روبل روسي</option>
-            <option value="AUD">🇦🇺 دولار أسترالي</option>
-            <option value="CAD">🇨🇦 دولار كندي</option>
-            <option value="CHF">🇨🇭 فرنك سويسري</option>
-            <option value="BRL">🇧🇷 ريال برازيلي</option>
-            <option value="ZAR">🇿🇦 راند جنوب أفريقي</option>
-            <option value="MYR">🇲🇾 رينغيت ماليزي</option>
-            <option value="SGD">🇸🇬 دولار سنغافوري</option>
-            <option value="HKD">🇭🇰 دولار هونغ كونغ</option>
-            <option value="SEK">🇸🇪 كرونة سويدية</option>
-            <option value="NOK">🇳🇴 كرونة نرويجية</option>
-            <option value="DKK">🇩🇰 كرونة دنماركية</option>
-            <option value="THB">🇹🇭 باهت تايلندي</option>
-            <option value="IDR">🇮🇩 روبية إندونيسية</option>
-            <option value="NGN">🇳🇬 نايرا نيجيري</option>
-            <option value="VND">🇻🇳 دونغ فيتنامي</option>
-            <option value="PHP">🇵🇭 بيسو فلبيني</option>
-            <option value="PLN">🇵🇱 زلوتي بولندي</option>
-            <option value="CZK">🇨🇿 كرونة تشيكية</option>
-            <option value="HUF">🇭🇺 فورنت مجري</option>
-            <option value="MXN">🇲🇽 بيزو مكسيكي</option>
-        </datalist>
-    </div>
 
-    <!-- الأداة 4: مولد كلمات المرور -->
-    <div id="tab4" class="tool">
-        <div class="input-group"><label>🔐 طول كلمة المرور (مثلاً 12)</label><input type="number" id="pass_len" value="12" min="4" max="32"></div>
-        <button class="btn" onclick="genPassword()">أنشئ كلمة مرور</button>
-        <div class="result-box">كلمة المرور: <span id="pass_result">اضغط لإنشاء</span></div>
-    </div>
+        <!-- 2. عداد النص -->
+        <div id="tab2" class="tool">
+            <div class="input-group"><label>✍️ الصق النص هنا</label><textarea id="text_area" rows="4" style="width:100%; padding:14px; border-radius:18px; border:2px solid #e2e8f0; font-size:16px; background:#fafcff;" placeholder="اكتب أو الصق النص..."></textarea></div>
+            <button class="btn" onclick="countText()">احسب الحروف والكلمات</button>
+            <div class="result-box">عدد الحروف: <span id="char_count">0</span> | عدد الكلمات: <span id="word_count">0</span></div>
+        </div>
 
-    <!-- الأداة 5: محول الطول -->
-    <div id="tab5" class="tool">
-        <div class="input-group"><label>📏 القيمة بالمتر</label><input type="number" id="meter_val" placeholder="مثال: 5" step="any"></div>
-        <button class="btn" onclick="convertLength()">حوّل إلى قدم وبوصة</button>
-        <div class="result-box">القدم: <span id="feet_result">0</span> | البوصة: <span id="inch_result">0</span></div>
+        <!-- 3. محول العملات (جميع العملات) -->
+        <div id="tab3" class="tool">
+            <div class="input-group"><label>💰 المبلغ</label><input type="number" id="amount" value="1"></div>
+            <div class="input-group"><label>🇺🇳 من العملة</label><input type="text" id="from_currency" value="USD" list="currency_list" placeholder="مثل: USD"></div>
+            <div class="input-group"><label>🇺🇳 إلى العملة</label><input type="text" id="to_currency" value="SAR" list="currency_list" placeholder="مثل: SAR"></div>
+            <button class="btn" onclick="convertCurrencyLive()">🔄 حوّل الآن</button>
+            <div class="result-box"><span id="converted_amount">0.00</span><div class="sub-info" id="rate_info"></div></div>
+            <datalist id="currency_list"><option value="USD">🇺🇸 دولار</option><option value="SAR">🇸🇦 ريال</option><option value="AED">🇦🇪 درهم</option><option value="EGP">🇪🇬 جنيه</option><option value="EUR">🇪🇺 يورو</option><option value="GBP">🇬🇧 جنيه</option><option value="TRY">🇹🇷 ليرة</option><option value="JPY">🇯🇵 ين</option><option value="CNY">🇨🇳 يوان</option><option value="KWD">🇰🇼 دينار</option></datalist>
+        </div>
+
+        <!-- 4. مولد كلمات المرور -->
+        <div id="tab4" class="tool">
+            <div class="input-group"><label>🔐 طول الكلمة (4-32)</label><input type="number" id="pass_len" value="14" min="4" max="32"></div>
+            <button class="btn" onclick="genPassword()">أنشئ كلمة مرور</button>
+            <div class="result-box"><span id="pass_result">اضغط للإنشاء</span></div>
+        </div>
+
+        <!-- 5. محول الوحدات (شامل) -->
+        <div id="tab5" class="tool">
+            <div class="input-group"><label>📏 اختر نوع التحويل</label>
+                <select id="convert_type">
+                    <option value="length">الطول (متر إلى قدم/بوصة)</option>
+                    <option value="weight">الوزن (كغم إلى رطل)</option>
+                    <option value="temp">الحرارة (مئوية إلى فهرنهايت)</option>
+                </select>
+            </div>
+            <div class="input-group"><label>✏️ أدخل القيمة</label><input type="number" id="unit_value" placeholder="مثال: 5" step="any"></div>
+            <button class="btn" onclick="convertUnits()">حوّل</button>
+            <div class="result-box">الناتج: <span id="unit_result">0</span></div>
+        </div>
+
+        <!-- 6. حاسبة العمر -->
+        <div id="tab6" class="tool">
+            <div class="input-group"><label>🎂 أدخل تاريخ ميلادك</label><input type="date" id="birth_date"></div>
+            <button class="btn" onclick="calcAge()">احسب عمري</button>
+            <div class="result-box">عمرك: <span id="age_result">0</span> سنة</div>
+        </div>
+
+        <!-- 7. حاسبة الفرق بين تاريخين -->
+        <div id="tab7" class="tool">
+            <div class="input-group"><label>📅 التاريخ الأول</label><input type="date" id="date1"></div>
+            <div class="input-group"><label>📅 التاريخ الثاني</label><input type="date" id="date2"></div>
+            <button class="btn" onclick="calcDateDiff()">احسب الفرق</button>
+            <div class="result-box">الفرق: <span id="diff_result">0</span> يوم</div>
+        </div>
+
+        <!-- 8. مولد النصوص الوهمية (لوريم) -->
+        <div id="tab8" class="tool">
+            <div class="input-group"><label>📄 عدد الفقرات المطلوبة</label><input type="number" id="para_count" value="3" min="1" max="10"></div>
+            <button class="btn" onclick="genLorem()">أنشئ نصاً</button>
+            <div class="result-box" style="text-align:right; font-size:16px;"><span id="lorem_result" style="font-weight:400; color:#334155;">اضغط للإنشاء</span></div>
+        </div>
     </div>
 
     <div class="ad-place">📢 مساحة إعلانات AdSense (ستظهر بعد التفعيل)</div>
-    <div class="footer">جميع الأدوات مجانية - استخدمها يومياً</div>
+    <div class="footer">جميع الأدوات مجانية - استخدمها يومياً وشاركها مع أصدقائك 🚀</div>
 </div>
 
 <script>
-    // تبديل الأداة
+    // تبديل التبويبات
     function showTool(id) {
         document.querySelectorAll('.tool').forEach(el => el.classList.remove('active'));
         document.querySelectorAll('.tabs button').forEach(el => el.classList.remove('active'));
         document.getElementById(id).classList.add('active');
-        // نحدد الزر الفعال
-        let buttons = document.querySelectorAll('.tabs button');
-        let ids = ['tab1','tab2','tab3','tab4','tab5'];
-        let idx = ids.indexOf(id);
-        if (idx !== -1) buttons[idx].classList.add('active');
+        let idx = ['tab1','tab2','tab3','tab4','tab5','tab6','tab7','tab8'].indexOf(id);
+        if (idx !== -1) document.querySelectorAll('.tabs button')[idx].classList.add('active');
     }
 
-    // 1. النسبة المئوية
+    // 1. النسبة
     function calcPercent() {
         let part = parseFloat(document.getElementById('p_part').value);
         let total = parseFloat(document.getElementById('p_total').value);
@@ -165,69 +153,96 @@
     function countText() {
         let txt = document.getElementById('text_area').value;
         document.getElementById('char_count').innerText = txt.length;
-        let words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
-        document.getElementById('word_count').innerText = words;
+        document.getElementById('word_count').innerText = txt.trim() ? txt.trim().split(/\s+/).length : 0;
     }
 
-    // 3. محول العملات (جميع العملات)
+    // 3. محول العملات
     async function convertCurrencyLive() {
         let amount = parseFloat(document.getElementById('amount').value) || 1;
         let from = document.getElementById('from_currency').value.toUpperCase().trim();
         let to = document.getElementById('to_currency').value.toUpperCase().trim();
         let resultSpan = document.getElementById('converted_amount');
         let rateInfo = document.getElementById('rate_info');
-
-        if (!from || !to) {
-            resultSpan.innerText = '⚠️ أدخل رمز العملة';
-            rateInfo.innerText = 'مثل: USD, SAR, EGP';
-            return;
-        }
-
-        resultSpan.innerText = '⏳ جاري التحميل...';
+        if (!from || !to) { resultSpan.innerText = '⚠️ أدخل رمزاً'; rateInfo.innerText = 'مثل: USD, SAR'; return; }
+        resultSpan.innerText = '⏳ جاري...';
         rateInfo.innerText = '';
-
         try {
-            let response = await fetch(`https://api.frankfurter.app/latest?from=${from}&to=${to}`);
-            if (!response.ok) throw new Error('رمز غير صحيح');
-            let data = await response.json();
+            let res = await fetch(`https://api.frankfurter.app/latest?from=${from}&to=${to}`);
+            if (!res.ok) throw new Error('خطأ');
+            let data = await res.json();
             let rate = data.rates[to];
-            let converted = amount * rate;
-            resultSpan.innerText = converted.toFixed(2) + ' ' + to;
+            resultSpan.innerText = (amount * rate).toFixed(2) + ' ' + to;
             rateInfo.innerText = `سعر الصرف: 1 ${from} = ${rate.toFixed(4)} ${to}`;
-        } catch (error) {
-            // أسعار احتياطية تقريبية لبعض العملات
-            let fallbackRates = { USD: 1, EUR: 0.85, GBP: 0.73, SAR: 3.75, AED: 3.67, KWD: 0.31, BHD: 0.38, QAR: 3.64, OMR: 0.38, EGP: 15.7, JOD: 0.71, MAD: 9.8, DZD: 134, TND: 3.1, IQD: 1310, YER: 250, SYP: 2500, LBP: 1500, ILS: 3.7, TRY: 33.5, IRR: 42000, INR: 83, PKR: 278, CNY: 7.2, JPY: 148, KRW: 1370, RUB: 91, AUD: 1.5, CAD: 1.36, CHF: 0.87, BRL: 5.2, ZAR: 18.2, MYR: 4.4, SGD: 1.33, HKD: 7.8, SEK: 10.5, NOK: 10.8, DKK: 6.6, THB: 35, IDR: 15500, NGN: 1600, VND: 25000, PHP: 56, PLN: 4.0, CZK: 23, HUF: 360, MXN: 17 };
-            if (fallbackRates[from] && fallbackRates[to]) {
-                let fallbackRate = fallbackRates[to] / fallbackRates[from];
-                let fallbackConverted = amount * fallbackRate;
-                resultSpan.innerText = fallbackConverted.toFixed(2) + ' ' + to + ' (تقريبي)';
-                rateInfo.innerText = '⚠️ تم استخدام سعر تقريبي (راجع اتصالك)';
-            } else {
-                resultSpan.innerText = '⚠️ خطأ في الرمز أو الاتصال';
-                rateInfo.innerText = 'تأكد من صحة الرمز (مثل USD) واتصال الإنترنت';
-            }
+        } catch {
+            // أسعار تقريبية احتياطية
+            let fallback = { USD:1, SAR:3.75, AED:3.67, EGP:48, EUR:0.92, GBP:0.79, TRY:34, JPY:148, CNY:7.24, KWD:0.31 };
+            if (fallback[from] && fallback[to]) {
+                let rate = fallback[to] / fallback[from];
+                resultSpan.innerText = (amount * rate).toFixed(2) + ' ' + to + ' (تقريبي)';
+                rateInfo.innerText = '⚠️ سعر تقريبي (راجع اتصالك)';
+            } else { resultSpan.innerText = '⚠️ خطأ في الرمز'; rateInfo.innerText = 'تأكد من الرمز'; }
         }
     }
 
-    // 4. مولد كلمات المرور
+    // 4. مولد كلمات
     function genPassword() {
-        let len = parseInt(document.getElementById('pass_len').value) || 12;
-        if (len < 4) len = 4;
-        if (len > 32) len = 32;
+        let len = parseInt(document.getElementById('pass_len').value) || 14;
+        if (len < 4) len = 4; if (len > 32) len = 32;
         let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=';
         let pass = '';
-        for (let i = 0; i < len; i++) {
-            pass += chars.charAt(Math.floor(Math.random() * chars.length));
-        }
+        for (let i = 0; i < len; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
         document.getElementById('pass_result').innerText = pass;
     }
 
-    // 5. محول الطول
-    function convertLength() {
-        let m = parseFloat(document.getElementById('meter_val').value) || 0;
-        document.getElementById('feet_result').innerText = (m * 3.28084).toFixed(2);
-        document.getElementById('inch_result').innerText = (m * 39.3701).toFixed(2);
+    // 5. محول وحدات شامل
+    function convertUnits() {
+        let type = document.getElementById('convert_type').value;
+        let val = parseFloat(document.getElementById('unit_value').value) || 0;
+        let result = '';
+        if (type === 'length') result = (val * 3.28084).toFixed(3) + ' قدم | ' + (val * 39.3701).toFixed(3) + ' بوصة';
+        else if (type === 'weight') result = (val * 2.20462).toFixed(3) + ' رطل';
+        else if (type === 'temp') result = ((val * 9/5) + 32).toFixed(2) + ' °F';
+        document.getElementById('unit_result').innerText = result;
     }
+
+    // 6. حاسبة العمر
+    function calcAge() {
+        let birth = document.getElementById('birth_date').value;
+        if (!birth) { document.getElementById('age_result').innerText = 'اختر تاريخاً'; return; }
+        let diff = Date.now() - new Date(birth).getTime();
+        let age = new Date(diff);
+        document.getElementById('age_result').innerText = Math.abs(age.getUTCFullYear() - 1970);
+    }
+
+    // 7. الفرق بين تاريخين
+    function calcDateDiff() {
+        let d1 = document.getElementById('date1').value;
+        let d2 = document.getElementById('date2').value;
+        if (!d1 || !d2) { document.getElementById('diff_result').innerText = 'اختر تاريخين'; return; }
+        let diff = Math.abs(new Date(d2) - new Date(d1));
+        let days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+        document.getElementById('diff_result').innerText = days + ' يوم';
+    }
+
+    // 8. مولد لوريم
+    function genLorem() {
+        let count = parseInt(document.getElementById('para_count').value) || 3;
+        if (count < 1) count = 1; if (count > 10) count = 10;
+        let lorem = "لوريم إيبسوم هو نص شائع يستخدم في صناعة الطباعة والتنضيد. بدأ استخدام هذا النص في القرن الخامس عشر عندما قامت آلة طباعة بنشر ورقات تحتوي على مقاطع نصية. هذا النص ليس نصاً عشوائياً بل له جذور في الأدب اللاتيني الكلاسيكي. يعود تاريخ النص إلى عام 45 قبل الميلاد. على مر السنين، تطور النص وظهرت منه إصدارات متعددة.";
+        let paragraphs = [];
+        for (let i = 0; i < count; i++) {
+            paragraphs.push(lorem + (i+1));
+        }
+        document.getElementById('lorem_result').innerText = paragraphs.join('\n\n');
+    }
+
+    // ضبط التاريخ الافتراضي لحاسبة العمر
+    document.addEventListener('DOMContentLoaded', function() {
+        let today = new Date().toISOString().split('T')[0];
+        document.getElementById('date1').value = today;
+        document.getElementById('date2').value = today;
+        document.getElementById('birth_date').value = new Date(new Date().setFullYear(new Date().getFullYear() - 20)).toISOString().split('T')[0];
+    });
 </script>
 </body>
 </html>
