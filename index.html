@@ -1,248 +1,1496 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بوابة الأدوات الذكية | مجموعة أدوات متكاملة</title>
-    <meta name="description" content="بوابة الأدوات الذكية: حاسبات، محولات، مولدات، وأدوات يومية مجانية. حاسبة النسبة، محول العملات، حاسبة العمر، والمزيد.">
+    <title>بوابة الأدوات الذكية | تجربة احترافية متكاملة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-        body { background: linear-gradient(145deg, #f0f4ff 0%, #e8edf5 100%); min-height: 100vh; padding: 20px; display: flex; justify-content: center; align-items: center; direction: rtl; }
-        .container { max-width: 900px; width: 100%; background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 48px; padding: 30px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15); border: 1px solid rgba(255,255,255,0.5); }
-        .header { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; flex-wrap: wrap; }
-        .header h1 { font-size: 32px; background: linear-gradient(135deg, #4f46e5, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        .header span { font-size: 32px; }
-        .sub { color: #475569; margin-bottom: 25px; font-size: 16px; border-right: 3px solid #4f46e5; padding-right: 15px; }
-        .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 2px solid rgba(79,70,229,0.1); }
-        .tabs button { padding: 12px 22px; border: none; border-radius: 60px; background: #f1f5f9; color: #334155; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
-        .tabs button:hover { background: #e2e8f0; transform: translateY(-2px); }
-        .tabs button.active { background: #4f46e5; color: white; box-shadow: 0 8px 20px rgba(79,70,229,0.3); }
-        .tools-grid { display: block; }
-        .tool { display: none; animation: fadeIn 0.4s ease; background: white; padding: 25px; border-radius: 28px; box-shadow: 0 8px 25px rgba(0,0,0,0.04); border: 1px solid #f1f5f9; }
-        .tool.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-        .input-group { margin-bottom: 18px; }
-        .input-group label { display: block; font-weight: 600; color: #0f172a; margin-bottom: 6px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
-        .input-group input, .input-group select, .input-group textarea { width: 100%; padding: 14px 16px; border: 2px solid #e2e8f0; border-radius: 18px; font-size: 16px; transition: all 0.2s; background: #fafcff; }
-        .input-group input:focus, .input-group select:focus, .input-group textarea:focus { border-color: #4f46e5; outline: none; box-shadow: 0 0 0 4px rgba(79,70,229,0.1); background: white; }
-        .btn { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; border: none; padding: 15px; width: 100%; border-radius: 60px; font-size: 18px; font-weight: 700; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 14px rgba(79,70,229,0.25); }
-        .btn:hover { transform: scale(0.98); box-shadow: 0 6px 20px rgba(79,70,229,0.4); }
-        .btn:active { transform: scale(0.95); }
-        .result-box { background: #f8fafc; padding: 20px; border-radius: 20px; margin-top: 20px; text-align: center; border: 2px dashed #e2e8f0; transition: 0.3s; }
-        .result-box:hover { border-color: #4f46e5; background: #fafcff; }
-        .result-box span { font-size: 28px; font-weight: 800; color: #4f46e5; word-break: break-all; }
-        .result-box .sub-info { font-size: 14px; color: #64748b; margin-top: 8px; }
-        .ad-place { min-height: 90px; background: #f1f5f9; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #94a3b8; margin: 25px 0 15px 0; border: 1px dashed #cbd5e0; font-size: 14px; }
-        .footer { text-align: center; color: #94a3b8; font-size: 13px; margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 20px; }
-        @media (max-width: 700px) { .container { padding: 18px; } .header h1 { font-size: 24px; } .tabs button { font-size: 12px; padding: 10px 16px; } .tool { padding: 18px; } }
+        /* ---------- المتغيرات والإعدادات العامة ---------- */
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #818cf8;
+            --primary-dark: #3730a3;
+            --secondary: #7c3aed;
+            --bg-body: #f4f6fa;
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --shadow-card: 0 20px 60px -15px rgba(79, 70, 229, 0.15);
+            --radius-xl: 32px;
+            --radius-lg: 20px;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --text-dark: #0f172a;
+            --text-gray: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-body);
+            min-height: 100vh;
+            display: flex;
+            padding: 20px;
+            direction: rtl;
+            background-image: radial-gradient(circle at 10% 20%, rgba(79, 70, 229, 0.03) 0%, transparent 50%);
+        }
+
+        /* ---------- الحاوية الرئيسية (زجاجية) ---------- */
+        .app-container {
+            display: flex;
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            overflow: hidden;
+            min-height: 90vh;
+        }
+
+        /* ---------- الشريط الجانبي (Sidebar) ---------- */
+        .sidebar {
+            width: 320px;
+            min-width: 280px;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 30px 20px;
+            border-left: 1px solid rgba(0, 0, 0, 0.04);
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+
+        .sidebar-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(79, 70, 229, 0.08);
+        }
+
+        .sidebar-header h1 {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-header span {
+            font-size: 28px;
+            -webkit-text-fill-color: initial;
+        }
+
+        .sidebar-header p {
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-top: 5px;
+            font-weight: 400;
+        }
+
+        .category-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 20px 0 12px 0;
+            padding-right: 10px;
+            border-right: 3px solid var(--primary-light);
+        }
+
+        /* عناصر القائمة */
+        .tool-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 4px;
+            border: 1px solid transparent;
+            position: relative;
+        }
+
+        .tool-item:hover {
+            background: rgba(79, 70, 229, 0.06);
+            border-color: rgba(79, 70, 229, 0.1);
+            transform: translateX(-4px);
+        }
+
+        .tool-item.active {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.12), rgba(124, 58, 237, 0.06));
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.08);
+        }
+
+        .tool-item .icon {
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+            flex-shrink: 0;
+        }
+
+        .tool-item .info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .tool-item .info .name {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .tool-item .info .brief {
+            font-size: 12px;
+            color: var(--text-gray);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            opacity: 0.8;
+        }
+
+        .tool-item.active .info .name {
+            color: var(--primary);
+        }
+
+        /* ---------- منطقة المحتوى الرئيسية ---------- */
+        .main-content {
+            flex: 1;
+            padding: 40px 45px 40px 45px;
+            overflow-y: auto;
+            max-height: 90vh;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* بطاقة الأداة التفصيلية */
+        .tool-detail-card {
+            animation: slideUp 0.5s ease forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tool-detail-card .header-section {
+            margin-bottom: 28px;
+        }
+
+        .tool-detail-card .header-section .badge {
+            display: inline-block;
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 13px;
+            padding: 4px 16px;
+            border-radius: 40px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(79, 70, 229, 0.15);
+        }
+
+        .tool-detail-card .header-section h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .tool-detail-card .header-section h2 .emoji-big {
+            font-size: 40px;
+        }
+
+        /* الشرح التفصيلي (الممل والاحترافي) */
+        .tool-description {
+            background: white;
+            padding: 25px 30px;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            margin-bottom: 30px;
+            line-height: 1.9;
+        }
+
+        .tool-description p {
+            color: var(--text-gray);
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .tool-description strong {
+            color: var(--text-dark);
+        }
+
+        .tool-description .highlight-box {
+            background: #f8fafc;
+            padding: 15px 20px;
+            border-radius: 14px;
+            border-right: 4px solid var(--primary);
+            margin: 15px 0;
+        }
+
+        .tool-description .highlight-box span {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* واجهة الأداة (المدخلات) */
+        .tool-interface {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e9edf4;
+            border-radius: 16px;
+            font-size: 16px;
+            font-family: 'Cairo', sans-serif;
+            transition: var(--transition);
+            background: #fafcff;
+            color: var(--text-dark);
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.08);
+            background: white;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .flex-row .input-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 16px 28px;
+            width: 100%;
+            border-radius: 60px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.25);
+            font-family: 'Cairo', sans-serif;
+            margin-top: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: scale(0.98) translateY(-2px);
+            box-shadow: 0 12px 32px rgba(79, 70, 229, 0.35);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.95);
+        }
+
+        .result-box {
+            background: #f8fafc;
+            padding: 22px 25px;
+            border-radius: var(--radius-lg);
+            margin-top: 25px;
+            border: 2px dashed #e2e8f0;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .result-box:hover {
+            border-color: var(--primary-light);
+            background: #fafcff;
+        }
+
+        .result-box .value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+            word-break: break-all;
+        }
+
+        .result-box .sub-info {
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* ---------- التجاوب (Responsive) ---------- */
+        @media (max-width: 992px) {
+            .app-container {
+                flex-direction: column;
+                border-radius: 28px;
+            }
+            .sidebar {
+                width: 100%;
+                min-width: unset;
+                max-height: 200px;
+                border-left: none;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+                padding: 20px;
+            }
+            .sidebar .tool-item {
+                padding: 10px 14px;
+            }
+            .main-content {
+                padding: 25px;
+                max-height: unset;
+            }
+            .tool-detail-card .header-section h2 {
+                font-size: 28px;
+            }
+            .flex-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .sidebar-header h1 {
+                font-size: 22px;
+            }
+            .tool-item .info .brief {
+                display: none;
+            }
+            .tool-description {
+                padding: 18px;
+            }
+            .tool-interface {
+                padding: 18px;
+            }
+            .result-box .value {
+                font-size: 24px;
+            }
+        }
+
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 40px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <span>🧰</span>
-        <h1>بوابة الأدوات الذكية</h1>
-    </div>
-    <p class="sub">8 أدوات مجانية احترافية في مكان واحد - مصممة لتخدمك يومياً</p>
 
-    <div class="tabs">
-        <button class="active" onclick="showTool('tab1')">📊 نسبة</button>
-        <button onclick="showTool('tab2')">✍️ عداد</button>
-        <button onclick="showTool('tab3')">💱 عملات</button>
-        <button onclick="showTool('tab4')">🔑 كلمات</button>
-        <button onclick="showTool('tab5')">📏 وحدات</button>
-        <button onclick="showTool('tab6')">🎂 العمر</button>
-        <button onclick="showTool('tab7')">📅 فرق تاريخ</button>
-        <button onclick="showTool('tab8')">📄 لوريم</button>
-    </div>
+    <div class="app-container">
 
-    <div class="tools-grid">
-        <!-- 1. النسبة المئوية -->
-        <div id="tab1" class="tool active">
-            <div class="input-group"><label>🔢 الرقم الجزئي</label><input type="number" id="p_part" placeholder="مثال: 50"></div>
-            <div class="input-group"><label>📊 الرقم الكلي</label><input type="number" id="p_total" placeholder="مثال: 200"></div>
-            <button class="btn" onclick="calcPercent()">احسب النسبة</button>
-            <div class="result-box">الناتج: <span id="p_result">0%</span></div>
-        </div>
-
-        <!-- 2. عداد النص -->
-        <div id="tab2" class="tool">
-            <div class="input-group"><label>✍️ الصق النص هنا</label><textarea id="text_area" rows="4" style="width:100%; padding:14px; border-radius:18px; border:2px solid #e2e8f0; font-size:16px; background:#fafcff;" placeholder="اكتب أو الصق النص..."></textarea></div>
-            <button class="btn" onclick="countText()">احسب الحروف والكلمات</button>
-            <div class="result-box">عدد الحروف: <span id="char_count">0</span> | عدد الكلمات: <span id="word_count">0</span></div>
-        </div>
-
-        <!-- 3. محول العملات (جميع العملات) -->
-        <div id="tab3" class="tool">
-            <div class="input-group"><label>💰 المبلغ</label><input type="number" id="amount" value="1"></div>
-            <div class="input-group"><label>🇺🇳 من العملة</label><input type="text" id="from_currency" value="USD" list="currency_list" placeholder="مثل: USD"></div>
-            <div class="input-group"><label>🇺🇳 إلى العملة</label><input type="text" id="to_currency" value="SAR" list="currency_list" placeholder="مثل: SAR"></div>
-            <button class="btn" onclick="convertCurrencyLive()">🔄 حوّل الآن</button>
-            <div class="result-box"><span id="converted_amount">0.00</span><div class="sub-info" id="rate_info"></div></div>
-            <datalist id="currency_list"><option value="USD">🇺🇸 دولار</option><option value="SAR">🇸🇦 ريال</option><option value="AED">🇦🇪 درهم</option><option value="EGP">🇪🇬 جنيه</option><option value="EUR">🇪🇺 يورو</option><option value="GBP">🇬🇧 جنيه</option><option value="TRY">🇹🇷 ليرة</option><option value="JPY">🇯🇵 ين</option><option value="CNY">🇨🇳 يوان</option><option value="KWD">🇰🇼 دينار</option></datalist>
-        </div>
-
-        <!-- 4. مولد كلمات المرور -->
-        <div id="tab4" class="tool">
-            <div class="input-group"><label>🔐 طول الكلمة (4-32)</label><input type="number" id="pass_len" value="14" min="4" max="32"></div>
-            <button class="btn" onclick="genPassword()">أنشئ كلمة مرور</button>
-            <div class="result-box"><span id="pass_result">اضغط للإنشاء</span></div>
-        </div>
-
-        <!-- 5. محول الوحدات (شامل) -->
-        <div id="tab5" class="tool">
-            <div class="input-group"><label>📏 اختر نوع التحويل</label>
-                <select id="convert_type">
-                    <option value="length">الطول (متر إلى قدم/بوصة)</option>
-                    <option value="weight">الوزن (كغم إلى رطل)</option>
-                    <option value="temp">الحرارة (مئوية إلى فهرنهايت)</option>
-                </select>
+        <!-- ========== الشريط الجانبي ========== -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1><span>🧰</span> بوابة الأدوات الذكية</h1>
+                <p>20 أداة احترافية • تجربة غامرة</p>
             </div>
-            <div class="input-group"><label>✏️ أدخل القيمة</label><input type="number" id="unit_value" placeholder="مثال: 5" step="any"></div>
-            <button class="btn" onclick="convertUnits()">حوّل</button>
-            <div class="result-box">الناتج: <span id="unit_result">0</span></div>
+
+            <!-- فئة: الرياضيات والتحويل -->
+            <div class="category-title">📐 الرياضيات والتحويل</div>
+            <div id="tool-item-1" class="tool-item active" onclick="switchTool(1)">
+                <div class="icon">📊</div>
+                <div class="info"><div class="name">النسبة المئوية</div><div class="brief">احسب النسب بدقة متناهية</div></div>
+            </div>
+            <div id="tool-item-2" class="tool-item" onclick="switchTool(2)">
+                <div class="icon">📏</div>
+                <div class="info"><div class="name">محول الوحدات</div><div class="brief">طول، وزن، حرارة</div></div>
+            </div>
+            <div id="tool-item-3" class="tool-item" onclick="switchTool(3)">
+                <div class="icon">💱</div>
+                <div class="info"><div class="name">محول العملات</div><div class="brief">أسعار لحظية لجميع العملات</div></div>
+            </div>
+            <div id="tool-item-4" class="tool-item" onclick="switchTool(4)">
+                <div class="icon">⚖️</div>
+                <div class="info"><div class="name">مؤشر كتلة الجسم BMI</div><div class="brief">تحليل وزنك بدقة طبية</div></div>
+            </div>
+
+            <!-- فئة: النصوص والتحليل -->
+            <div class="category-title">✍️ النصوص والتحليل</div>
+            <div id="tool-item-5" class="tool-item" onclick="switchTool(5)">
+                <div class="icon">🔢</div>
+                <div class="info"><div class="name">عداد الحروف والكلمات</div><div class="brief">إحصاء دقيق لنصوصك</div></div>
+            </div>
+            <div id="tool-item-6" class="tool-item" onclick="switchTool(6)">
+                <div class="icon">📊</div>
+                <div class="info"><div class="name">محلل نصوص SEO</div><div class="brief">كثافة، وقت قراءة، صعوبة</div></div>
+            </div>
+            <div id="tool-item-7" class="tool-item" onclick="switchTool(7)">
+                <div class="icon">🔑</div>
+                <div class="info"><div class="name">محلل كلمات Pro</div><div class="brief">إحصاء الكلمات الفريدة</div></div>
+            </div>
+            <div id="tool-item-8" class="tool-item" onclick="switchTool(8)">
+                <div class="icon">📄</div>
+                <div class="info"><div class="name">مولد نصوص لوريم</div><div class="brief">نصوص وهمية للمصممين</div></div>
+            </div>
+
+            <!-- فئة: الصور والتصميم -->
+            <div class="category-title">🖼️ الصور والتصميم</div>
+            <div id="tool-item-9" class="tool-item" onclick="switchTool(9)">
+                <div class="icon">🖼️</div>
+                <div class="info"><div class="name">ضغط الصور</div><div class="brief">تقليل الحجم بجودة عالية</div></div>
+            </div>
+            <div id="tool-item-10" class="tool-item" onclick="switchTool(10)">
+                <div class="icon">🔄</div>
+                <div class="info"><div class="name">تحويل الصورة لـ Base64</div><div class="brief">تضمين الصور في الأكواد</div></div>
+            </div>
+            <div id="tool-item-11" class="tool-item" onclick="switchTool(11)">
+                <div class="icon">🎨</div>
+                <div class="info"><div class="name">مولد الألوان</div><div class="brief">ألوان عشوائية مع نسخ Hex</div></div>
+            </div>
+            <div id="tool-item-12" class="tool-item" onclick="switchTool(12)">
+                <div class="icon">📱</div>
+                <div class="info"><div class="name">مولد QR Code</div><div class="brief">رمز استجابة سريعة فوري</div></div>
+            </div>
+
+            <!-- فئة: الإنتاجية والتوقيت -->
+            <div class="category-title">⏱️ الإنتاجية والتوقيت</div>
+            <div id="tool-item-13" class="tool-item" onclick="switchTool(13)">
+                <div class="icon">⏱️</div>
+                <div class="info"><div class="name">مؤقت بومودورو</div><div class="brief">تركيز وإنتاجية علمية</div></div>
+            </div>
+            <div id="tool-item-14" class="tool-item" onclick="switchTool(14)">
+                <div class="icon">🎂</div>
+                <div class="info"><div class="name">حاسبة العمر</div><div class="brief">احسب عمرك بالسنوات</div></div>
+            </div>
+            <div id="tool-item-15" class="tool-item" onclick="switchTool(15)">
+                <div class="icon">📅</div>
+                <div class="info"><div class="name">فرق التاريخ</div><div class="brief">عدد الأيام بين تاريخين</div></div>
+            </div>
+            <div id="tool-item-16" class="tool-item" onclick="switchTool(16)">
+                <div class="icon">🌍</div>
+                <div class="info"><div class="name">محول التوقيت</div><div class="brief">توقيت المدن العالمية</div></div>
+            </div>
+            <div id="tool-item-17" class="tool-item" onclick="switchTool(17)">
+                <div class="icon">💰</div>
+                <div class="info"><div class="name">حاسبة الإكرامية</div><div class="brief">تقسيم الفاتورة بذكاء</div></div>
+            </div>
+            <div id="tool-item-18" class="tool-item" onclick="switchTool(18)">
+                <div class="icon">🖥️</div>
+                <div class="info"><div class="name">كاشف الجهاز</div><div class="brief">كل تفاصيل متصفحك</div></div>
+            </div>
+            <div id="tool-item-19" class="tool-item" onclick="switchTool(19)">
+                <div class="icon">🔊</div>
+                <div class="info"><div class="name">تحويل النص لكلام</div><div class="brief">استمع لنصوصك بصوت بشري</div></div>
+            </div>
+            <div id="tool-item-20" class="tool-item" onclick="switchTool(20)">
+                <div class="icon">🔐</div>
+                <div class="info"><div class="name">مولد كلمات مرور</div><div class="brief">كلمات قوية للحماية</div></div>
+            </div>
+
+            <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee; text-align: center; font-size: 12px; color: #94a3b8;">
+                جميع الأدوات مجانية • 20 أداة احترافية
+            </div>
         </div>
 
-        <!-- 6. حاسبة العمر -->
-        <div id="tab6" class="tool">
-            <div class="input-group"><label>🎂 أدخل تاريخ ميلادك</label><input type="date" id="birth_date"></div>
-            <button class="btn" onclick="calcAge()">احسب عمري</button>
-            <div class="result-box">عمرك: <span id="age_result">0</span> سنة</div>
-        </div>
-
-        <!-- 7. حاسبة الفرق بين تاريخين -->
-        <div id="tab7" class="tool">
-            <div class="input-group"><label>📅 التاريخ الأول</label><input type="date" id="date1"></div>
-            <div class="input-group"><label>📅 التاريخ الثاني</label><input type="date" id="date2"></div>
-            <button class="btn" onclick="calcDateDiff()">احسب الفرق</button>
-            <div class="result-box">الفرق: <span id="diff_result">0</span> يوم</div>
-        </div>
-
-        <!-- 8. مولد النصوص الوهمية (لوريم) -->
-        <div id="tab8" class="tool">
-            <div class="input-group"><label>📄 عدد الفقرات المطلوبة</label><input type="number" id="para_count" value="3" min="1" max="10"></div>
-            <button class="btn" onclick="genLorem()">أنشئ نصاً</button>
-            <div class="result-box" style="text-align:right; font-size:16px;"><span id="lorem_result" style="font-weight:400; color:#334155;">اضغط للإنشاء</span></div>
+        <!-- ========== المحتوى الرئيسي ========== -->
+        <div class="main-content" id="mainContent">
+            <!-- سيتم حقن محتوى الأداة هنا بواسطة JavaScript -->
         </div>
     </div>
 
-    <div class="ad-place">📢 مساحة إعلانات AdSense (ستظهر بعد التفعيل)</div>
-    <div class="footer">جميع الأدوات مجانية - استخدمها يومياً وشاركها مع أصدقائك 🚀</div>
-</div>
+    <script>
+        // ================================================================
+        //  قاعدة بيانات الأدوات (الشرح التفصيلي الممل والمحتوى الوظيفي)
+        // ================================================================
+        const toolsData = [{
+            id: 1,
+            icon: '📊',
+            name: 'حاسبة النسبة المئوية',
+            badge: 'الرياضيات والتحويل',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> تُستخدم النسبة المئوية في كل جوانب الحياة اليومية: من الخصومات التجارية، إلى تحليل البيانات، وحتى توزيع الدرجات في الاختبارات. تهدف هذه الأداة إلى توفير حساب فوري ودقيق للنسبة المئوية لأي رقمين، دون الحاجة إلى عمليات ذهنية معقدة.</p>
+                <div class="highlight-box">🎯 <span>الفائدة القصوى:</span> وفر وقتك وتجنب الأخطاء البشرية في الحسابات اليومية، سواء كنت طالباً، تاجراً، أو محلل بيانات.</div>
+                <p><strong>كيف تستخدمها؟</strong> كل ما عليك هو إدخال الرقم <strong>"الجزئي"</strong> (القيمة التي تريد قياسها) والرقم <strong>"الكلي"</strong> (القيمة المرجعية). ستقوم الأداة تلقائياً بحساب النسبة المئوية وعرضها بنسبة مئوية (%) مع منزلتين عشريتين.</p>
+                <p><strong>مثال واقعي:</strong> إذا كان لديك 50 تفاحة من أصل 200، فستخبرك الأداة بأن نسبتها هي <strong>25%</strong>، مما يساعدك في تقييم المخزون أو الإنجاز.</p>
+            `,
+            interface: `
+                <div class="input-group"><label>🔢 الرقم الجزئي</label><input type="number" id="p_part" placeholder="مثال: 50" step="any"></div>
+                <div class="input-group"><label>📊 الرقم الكلي</label><input type="number" id="p_total" placeholder="مثال: 200" step="any"></div>
+                <button class="btn-primary" onclick="calcPercent()">احسب النسبة المئوية</button>
+                <div class="result-box">
+                    <div class="value" id="p_result">0%</div>
+                    <div class="sub-info">النسبة المئوية المحسوبة بدقة متناهية</div>
+                </div>
+            `,
+            js: function() {
+                window.calcPercent = function() {
+                    let part = parseFloat(document.getElementById('p_part').value);
+                    let total = parseFloat(document.getElementById('p_total').value);
+                    let el = document.getElementById('p_result');
+                    if (!total || total === 0) { el.innerText = '⚠️ خطأ (القسمة على صفر)'; return; }
+                    if (isNaN(part) || isNaN(total)) { el.innerText = '⚠️ أدخل أرقاماً صحيحة'; return; }
+                    el.innerText = ((part / total) * 100).toFixed(2) + '%';
+                };
+            }
+        }, {
+            id: 2,
+            icon: '📏',
+            name: 'محول الوحدات الشامل',
+            badge: 'الرياضيات والتحويل',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> في عالم متعدد الأنظمة، نجد أنفسنا بحاجة دائمة للتحويل بين وحدات القياس المختلفة. سواء كنت مهندساً، طبيباً، أو حتى طباخاً، فإن التحويل بين الطول، الوزن، والحرارة أمر لا غنى عنه.</p>
+                <p><strong>الغوص في التفاصيل:</strong> تدعم هذه الأداة ثلاثة أنواع رئيسية من التحويلات: <strong>الطول</strong> (من المتر إلى القدم والبوصة)، <strong>الوزن</strong> (من الكيلوغرام إلى الرطل)، و<strong>الحرارة</strong> (من الدرجة المئوية إلى الفهرنهايت).</p>
+                <div class="highlight-box">💡 <span>نصيحة احترافية:</span> استخدم تحويل الطول عند شراء الأثاث من الخارج، وتحويل الوزن عند متابعة أنظمة الحميات الغذائية، وتحويل الحرارة عند السفر إلى دول تختلف في نظام قياس الطقس.</p>
+            `,
+            interface: `
+                <div class="input-group"><label>📏 اختر نوع التحويل</label>
+                    <select id="convert_type">
+                        <option value="length">الطول (متر → قدم/بوصة)</option>
+                        <option value="weight">الوزن (كغم → رطل)</option>
+                        <option value="temp">الحرارة (مئوية → فهرنهايت)</option>
+                    </select>
+                </div>
+                <div class="input-group"><label>✏️ أدخل القيمة</label><input type="number" id="unit_value" placeholder="مثال: 5" step="any"></div>
+                <button class="btn-primary" onclick="convertUnits()">حوّل الآن</button>
+                <div class="result-box">
+                    <div class="value" id="unit_result">0</div>
+                    <div class="sub-info">نتيجة التحويل حسب النوع المختار</div>
+                </div>
+            `,
+            js: function() {
+                window.convertUnits = function() {
+                    let type = document.getElementById('convert_type').value;
+                    let val = parseFloat(document.getElementById('unit_value').value) || 0;
+                    let result = '';
+                    if (type === 'length') result = (val * 3.28084).toFixed(3) + ' قدم | ' + (val * 39.3701).toFixed(3) + ' بوصة';
+                    else if (type === 'weight') result = (val * 2.20462).toFixed(3) + ' رطل';
+                    else if (type === 'temp') result = ((val * 9 / 5) + 32).toFixed(2) + ' °F';
+                    document.getElementById('unit_result').innerText = result || '⚠️ أدخل قيمة صحيحة';
+                };
+            }
+        }, {
+            id: 3,
+            icon: '💱',
+            name: 'محول العملات اللحظي',
+            badge: 'الرياضيات والتحويل',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> في عصر العولمة، أصبح التعامل بالعملات المختلفة جزءاً من حياتنا اليومية، سواء للتجارة الإلكترونية، السفر، أو تحويل الأموال. تقدم هذه الأداة أسعار صرف <strong>لحظية</strong> من خلال API مجاني لتكون على اطلاع دائم.</p>
+                <p><strong>كيف تعمل بالضبط؟</strong> تقوم الأداة بالاتصال بخادم Frankfurter للحصول على أحدث أسعار الصرف. تدعم أكثر من 30 عملة رئيسية، ويمكنك كتابة أي رمز عملة (مثل EGP, TRY, JPY) في مربع البحث.</p>
+                <div class="highlight-box">🌐 <span>رؤية عالمية:</span> سواء كنت مسافراً إلى دبي أو تتاجر مع الصين، هذه الأداة تمنحك سعر الصرف الدقيق الذي تحتاجه لتجنب الخسائر.</p>
+            `,
+            interface: `
+                <div class="input-group"><label>💰 المبلغ</label><input type="number" id="amount" value="1" step="any"></div>
+                <div class="flex-row">
+                    <div class="input-group"><label>🇺🇳 من العملة</label><input type="text" id="from_currency" value="USD" list="currency_list" placeholder="مثل: USD"></div>
+                    <div class="input-group"><label>🇺🇳 إلى العملة</label><input type="text" id="to_currency" value="SAR" list="currency_list" placeholder="مثل: SAR"></div>
+                </div>
+                <datalist id="currency_list"><option value="USD">🇺🇸 دولار</option><option value="SAR">🇸🇦 ريال</option><option value="AED">🇦🇪 درهم</option><option value="EGP">🇪🇬 جنيه</option><option value="EUR">🇪🇺 يورو</option><option value="GBP">🇬🇧 جنيه</option><option value="TRY">🇹🇷 ليرة</option><option value="JPY">🇯🇵 ين</option><option value="CNY">🇨🇳 يوان</option></datalist>
+                <button class="btn-primary" onclick="convertCurrencyLive()">🔄 حوّل الآن</button>
+                <div class="result-box">
+                    <div class="value" id="converted_amount">0.00</div>
+                    <div class="sub-info" id="rate_info">سعر الصرف اللحظي</div>
+                </div>
+            `,
+            js: function() {
+                window.convertCurrencyLive = async function() {
+                    let amount = parseFloat(document.getElementById('amount').value) || 1;
+                    let from = document.getElementById('from_currency').value.toUpperCase().trim();
+                    let to = document.getElementById('to_currency').value.toUpperCase().trim();
+                    let resultSpan = document.getElementById('converted_amount');
+                    let rateInfo = document.getElementById('rate_info');
+                    if (!from || !to) { resultSpan.innerText = '⚠️ أدخل رمزاً'; rateInfo.innerText = 'مثل: USD, SAR'; return; }
+                    resultSpan.innerText = '⏳ جاري...';
+                    rateInfo.innerText = '';
+                    try {
+                        let res = await fetch(`https://api.frankfurter.app/latest?from=${from}&to=${to}`);
+                        if (!res.ok) throw new Error('خطأ');
+                        let data = await res.json();
+                        let rate = data.rates[to];
+                        resultSpan.innerText = (amount * rate).toFixed(2) + ' ' + to;
+                        rateInfo.innerText = `سعر الصرف: 1 ${from} = ${rate.toFixed(4)} ${to}`;
+                    } catch {
+                        let fallback = { USD: 1, SAR: 3.75, AED: 3.67, EGP: 48, EUR: 0.92, GBP: 0.79, TRY: 34, JPY: 148, CNY: 7.24 };
+                        if (fallback[from] && fallback[to]) {
+                            let rate = fallback[to] / fallback[from];
+                            resultSpan.innerText = (amount * rate).toFixed(2) + ' ' + to + ' (تقريبي)';
+                            rateInfo.innerText = '⚠️ سعر تقريبي (راجع اتصالك)';
+                        } else { resultSpan.innerText = '⚠️ خطأ في الرمز';
+                            rateInfo.innerText = 'تأكد من الرمز'; }
+                    }
+                };
+            }
+        }, {
+            id: 4,
+            icon: '⚖️',
+            name: 'حاسبة مؤشر كتلة الجسم (BMI)',
+            badge: 'الرياضيات والتحويل',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> مؤشر كتلة الجسم هو مقياس عالمي يستخدمه الأطباء وأخصائيو التغذية لتقييم الوزن بالنسبة للطول. يساعدك في فهم ما إذا كنت تعاني من نقص وزن، وزن طبيعي، أو سمنة بمختلف درجاتها.</p>
+                <p><strong>التفاصيل العلمية:</strong> تعتمد الحاسبة على معادلة <strong>BMI = الوزن (كغم) / (الطول (م))²</strong>. تقوم الأداة تلقائياً بتصنيف النتيجة وفقاً لتصنيف منظمة الصحة العالمية (WHO)، مما يمنحك رؤية صحية دقيقة عن حالتك.</p>
+                <div class="highlight-box">❤️ <span>توعية صحية:</span> معرفة BMI تساعدك في اتخاذ قرارات غذائية ورياضية أفضل، وتقييم خطر الإصابة بأمراض القلب والسكري.</p>
+            `,
+            interface: `
+                <div class="flex-row">
+                    <div class="input-group"><label>📏 الطول (سم)</label><input type="number" id="bmi_height" placeholder="مثال: 175" step="any"></div>
+                    <div class="input-group"><label>⚖️ الوزن (كغم)</label><input type="number" id="bmi_weight" placeholder="مثال: 70" step="any"></div>
+                </div>
+                <button class="btn-primary" onclick="calcBMI()">احسب مؤشر BMI</button>
+                <div class="result-box">
+                    <div class="value" id="bmi_result">0</div>
+                    <div class="sub-info" id="bmi_status">التصنيف الصحي</div>
+                </div>
+            `,
+            js: function() {
+                window.calcBMI = function() {
+                    let height = parseFloat(document.getElementById('bmi_height').value) / 100;
+                    let weight = parseFloat(document.getElementById('bmi_weight').value);
+                    let result = document.getElementById('bmi_result');
+                    let status = document.getElementById('bmi_status');
+                    if (!height || !weight) { result.innerText = '⚠️ أدخل القيم';
+                        status.innerText = '-'; return; }
+                    let bmi = weight / (height * height);
+                    result.innerText = bmi.toFixed(1);
+                    let text = '';
+                    if (bmi < 18.5) text = 'نقص وزن (يُنصح بزيادة السعرات)';
+                    else if (bmi < 25) text = 'وزن طبيعي (رائع، حافظ على نمطك)';
+                    else if (bmi < 30) text = 'زيادة وزن (ينصح ببدء نظام رياضي)';
+                    else if (bmi < 35) text = 'سمنة درجة 1 (استشر أخصائي تغذية)';
+                    else if (bmi < 40) text = 'سمنة درجة 2 (متابعة طبية ضرورية)';
+                    else text = 'سمنة مفرطة (استشارة طبية فورية)';
+                    status.innerText = 'التصنيف: ' + text;
+                };
+            }
+        }, {
+            id: 5,
+            icon: '🔢',
+            name: 'عداد الحروف والكلمات',
+            badge: 'النصوص والتحليل',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> في عالم الكتابة والتحرير، يعد حساب عدد الكلمات والحروف أمراً أساسياً للالتزام بحدود المقالات، التغريدات، أو الأبحاث الأكاديمية. هذه الأداة تمنحك إحصاءً فورياً لنصوصك.</p>
+                <p><strong>ماذا تحسب بالضبط؟</strong> تقوم بحساب <strong>عدد الحروف</strong> (بما فيها المسافات) و<strong>عدد الكلمات</strong> (بناءً على الفراغات بينها). تعمل في الوقت الفعلي بمجرد لصق النص.</p>
+                <div class="highlight-box">✍️ <span>للكتاب المحترف:</span> استخدمها لمراجعة عدد كلمات مقالاتك قبل النشر، أو للتأكد من عدد أحرف التغريدات على X (تويتر).</p>
+            `,
+            interface: `
+                <div class="input-group"><label>✍️ الصق النص هنا</label><textarea id="text_area" rows="5" style="width:100%; padding:14px; border-radius:18px; border:2px solid #e9edf4; font-size:16px; background:#fafcff;" placeholder="اكتب أو الصق النص..."></textarea></div>
+                <button class="btn-primary" onclick="countText()">احسب الحروف والكلمات</button>
+                <div class="result-box">
+                    <div class="value"><span id="char_count">0</span> حرف | <span id="word_count">0</span> كلمة</div>
+                    <div class="sub-info">إحصاء دقيق للنص المدخل</div>
+                </div>
+            `,
+            js: function() {
+                window.countText = function() {
+                    let txt = document.getElementById('text_area').value;
+                    document.getElementById('char_count').innerText = txt.length;
+                    document.getElementById('word_count').innerText = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+                };
+            }
+        }, {
+            id: 6,
+            icon: '📊',
+            name: 'محلل نصوص SEO الاحترافي',
+            badge: 'النصوص والتحليل',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> تحسين محركات البحث (SEO) يعتمد بشكل كبير على جودة النص. يقدم لك هذا المحلل رؤية عميقة لنصك تشمل: عدد الكلمات، عدد الحروف (بدون مسافات)، عدد الجمل، وقت القراءة المقدر، كثافة الكلمات المفتاحية (أكثر 3 كلمات تكراراً)، ومستوى صعوبة القراءة.</p>
+                <p><strong>الغوص في التفاصيل:</strong> وقت القراءة يحسب بمعدل 200 كلمة في الدقيقة. مستوى الصعوبة يعتمد على متوسط عدد الكلمات في الجملة: كلما زاد المتوسط، زادت صعوبة النص. هذه التحليلات تساعدك في كتابة محتوى جذاب ومتوافق مع جمهورك.</p>
+                <div class="highlight-box">🚀 <span>للمسوقين الرقميين:</span> استخدم التحليل لتحسين مقالاتك وزيادة ظهورها في نتائج بحث جوجل.</p>
+            `,
+            interface: `
+                <div class="input-group"><label>📝 أدخل النص للتحليل</label><textarea id="seo_text" rows="5" style="width:100%; padding:14px; border-radius:18px; border:2px solid #e9edf4; font-size:16px; background:#fafcff;" placeholder="اكتب أو الصق النص هنا..."></textarea></div>
+                <button class="btn-primary" onclick="analyzeSEO()">🔍 تحليل النص</button>
+                <div class="result-box" style="text-align:right;">
+                    <div>📌 الكلمات: <span id="seo_words" style="font-weight:700;">0</span></div>
+                    <div>📌 الحروف (بدون مسافات): <span id="seo_chars" style="font-weight:700;">0</span></div>
+                    <div>📌 الجمل: <span id="seo_sentences" style="font-weight:700;">0</span></div>
+                    <div>⏱️ وقت القراءة: <span id="seo_readtime" style="font-weight:700;">0</span> دقيقة</div>
+                    <div>🔑 أعلى 3 كلمات: <span id="seo_keywords" style="font-weight:700;">-</span></div>
+                    <div>📖 مستوى الصعوبة: <span id="seo_difficulty" style="font-weight:700;">-</span></div>
+                </div>
+            `,
+            js: function() {
+                window.analyzeSEO = function() {
+                    let text = document.getElementById('seo_text').value;
+                    if (!text.trim()) { alert('الرجاء إدخال نص'); return; }
+                    let words = text.trim().split(/\s+/);
+                    let wordCount = words.length;
+                    let charCount = text.replace(/\s/g, '').length;
+                    let sentences = text.match(/[.!?…]+/g)?.length || 0;
+                    if (sentences === 0 && wordCount > 0) sentences = 1;
+                    let readTime = Math.ceil(wordCount / 200);
+                    let freq = {};
+                    words.forEach(w => { let clean = w.replace(/[.,!?;:()"]/g, '').toLowerCase(); if (clean.length > 2) freq[
+                            clean] = (freq[clean] || 0) + 1; });
+                    let sorted = Object.entries(freq).sort((a, b) => b[1] - a[1]);
+                    let topKeywords = sorted.slice(0, 3).map(item => item[0] + ' (' + item[1] + ')').join(' | ') || '-';
+                    let difficulty = 'معتدل';
+                    if (wordCount > 50 && sentences > 0) {
+                        let avgWords = wordCount / sentences;
+                        if (avgWords < 10) difficulty = 'سهل جداً';
+                        else if (avgWords < 15) difficulty = 'سهل';
+                        else if (avgWords < 20) difficulty = 'معتدل';
+                        else if (avgWords < 25) difficulty = 'صعب';
+                        else difficulty = 'صعب جداً';
+                    }
+                    document.getElementById('seo_words').innerText = wordCount;
+                    document.getElementById('seo_chars').innerText = charCount;
+                    document.getElementById('seo_sentences').innerText = sentences;
+                    document.getElementById('seo_readtime').innerText = readTime;
+                    document.getElementById('seo_keywords').innerText = topKeywords;
+                    document.getElementById('seo_difficulty').innerText = difficulty;
+                };
+            }
+        }, {
+            id: 7,
+            icon: '🔑',
+            name: 'محلل الكلمات المتقدم (Pro)',
+            badge: 'النصوص والتحليل',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> بينما يركز المحلل SEO على الكثافة، يركز هذا المحلل على <strong>التنوع اللغوي</strong>. فهو يحسب إجمالي الكلمات، الكلمات الفريدة (غير المكررة)، وأكثر 5 كلمات تكراراً، بالإضافة إلى عدد الجمل ووقت القراءة.</p>
+                <p><strong>الغوص في التفاصيل:</strong> عدد الكلمات الفريدة يعطيك مؤشراً على ثراء المفردات لديك. كلما زادت الكلمات الفريدة مقارنة بإجمالي الكلمات، كان النص أكثر تنوعاً وإبداعاً. هذه الأداة مثالية للكتّاب والشعراء ومحرري المحتوى.</p>
+                <div class="highlight-box">📚 <span>للأدباء والكتّاب:</span> حلل نصوصك الأدبية لاكتشاف نمطك اللغوي وتجنب التكرار الممل.</p>
+            `,
+            interface: `
+                <div class="input-group"><label>🔢 أدخل النص للتحليل المتقدم</label><textarea id="pro_text" rows="5" style="width:100%; padding:14px; border-radius:18px; border:2px solid #e9edf4; font-size:16px; background:#fafcff;" placeholder="اكتب النص هنا..."></textarea></div>
+                <button class="btn-primary" onclick="analyzePro()">🔍 تحليل متقدم</button>
+                <div class="result-box" style="text-align:right;">
+                    <div>📌 إجمالي الكلمات: <span id="pro_total" style="font-weight:700;">0</span></div>
+                    <div>📌 الكلمات الفريدة: <span id="pro_unique" style="font-weight:700;">0</span></div>
+                    <div>📌 الأعلى تكراراً: <span id="pro_top" style="font-weight:700;">-</span></div>
+                    <div>📌 عدد الجمل: <span id="pro_sentences" style="font-weight:700;">0</span></div>
+                    <div>⏱️ وقت القراءة: <span id="pro_readtime" style="font-weight:700;">0</span> دقيقة</div>
+                </div>
+            `,
+            js: function() {
+                window.analyzePro = function() {
+                    let text = document.getElementById('pro_text').value;
+                    if (!text.trim()) { alert('أدخل نصاً'); return; }
+                    let words = text.match(/[\u0600-\u06FFa-zA-Z]+/g) || [];
+                    let total = words.length;
+                    let unique = new Set(words.map(w => w.toLowerCase())).size;
+                    let freq = {};
+                    words.forEach(w => { let key = w.toLowerCase();
+                        freq[key] = (freq[key] || 0) + 1; });
+                    let sorted = Object.entries(freq).sort((a, b) => b[1] - a[1]);
+                    let top = sorted.slice(0, 5).map(item => item[0] + ' (' + item[1] + ')').join(' | ');
+                    let sentences = text.match(/[.!?…]+/g)?.length || 0;
+                    if (sentences === 0 && total > 0) sentences = 1;
+                    let readTime = Math.ceil(total / 200);
+                    document.getElementById('pro_total').innerText = total;
+                    document.getElementById('pro_unique').innerText = unique;
+                    document.getElementById('pro_top').innerText = top || '-';
+                    document.getElementById('pro_sentences').innerText = sentences;
+                    document.getElementById('pro_readtime').innerText = readTime;
+                };
+            }
+        }, {
+            id: 8,
+            icon: '📄',
+            name: 'مولد نصوص لوريم إيبسوم',
+            badge: 'النصوص والتحليل',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> يستخدم مصممو الواجهات، المطورون، ومتخصصو التسويق النص الوهمي (لوريم إيبسوم) لملء النماذج والتصاميم قبل إضافة المحتوى الحقيقي. هذه الأداة تولد نصوصاً عربية وإنجليزية وهمية بجودة عالية.</p>
+                <p><strong>التفاصيل:</strong> يمكنك تحديد عدد الفقرات المطلوبة (من 1 إلى 10). كل فقرة تحتوي على نص لوريم إيبسوم الكلاسيكي الذي يعود للقرن الخامس عشر، مع إضافة أرقام فقرات لتسهيل التمييز بينها.</p>
+                <div class="highlight-box">🎨 <span>للمبدعين:</span> وفر وقتك في البحث عن نصوص وهمية، وركز على إبداع التصميم نفسه.</p>
+            `,
+            interface: `
+                <div class="input-group"><label>📄 عدد الفقرات (1-10)</label><input type="number" id="para_count" value="3" min="1" max="10"></div>
+                <button class="btn-primary" onclick="genLorem()">أنشئ نصاً</button>
+                <div class="result-box" style="text-align:right; font-size:16px; line-height:1.8;">
+                    <span id="lorem_result" style="font-weight:400; color:#0f172a;">اضغط للإنشاء</span>
+                </div>
+            `,
+            js: function() {
+                window.genLorem = function() {
+                    let count = parseInt(document.getElementById('para_count').value) || 3;
+                    if (count < 1) count = 1;
+                    if (count > 10) count = 10;
+                    let lorem = "لوريم إيبسوم هو نص شائع يستخدم في صناعة الطباعة والتنضيد. بدأ استخدام هذا النص في القرن الخامس عشر عندما قامت آلة طباعة بنشر ورقات تحتوي على مقاطع نصية. هذا النص ليس نصاً عشوائياً بل له جذور في الأدب اللاتيني الكلاسيكي. يعود تاريخ النص إلى عام 45 قبل الميلاد. على مر السنين، تطور النص وظهرت منه إصدارات متعددة.";
+                    let paragraphs = [];
+                    for (let i = 0; i < count; i++) paragraphs.push(lorem + " (فقرة " + (i + 1) + ")");
+                    document.getElementById('lorem_result').innerText = paragraphs.join('\n\n');
+                };
+            }
+        }, {
+            id: 9,
+            icon: '🖼️',
+            name: 'ضغط الصور الاحترافي',
+            badge: 'الصور والتصميم',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> الصور الكبيرة الحجم تبطئ تحميل المواقع وتستهلك مساحة التخزين. تتيح لك هذه الأداة ضغط صورك (JPEG/PNG) وتقليل حجمها بشكل كبير مع الحفاظ على جودة مقبولة، كل ذلك <strong>دون رفعها إلى أي خادم</strong> (يعمل في متصفحك محلياً).</p>
+                <p><strong>التفاصيل التقنية:</strong> يمكنك التحكم في <strong>جودة الضغط</strong> (من 1 إلى 100) لتحديد التوازن بين الحجم والجودة. كما يمكنك <strong>تغيير العرض</strong> بالبكسل لتصغير الأبعاد. بعد الضغط، يتم تحميل الصورة الجديدة تلقائياً إلى جهازك.</p>
+                <div class="highlight-box">⚡ <span>لمطوري الويب:</span> استخدمها لتحسين سرعة موقعك وزيادة ترتيبه في محركات البحث (Core Web Vitals).</p>
+            `,
+            interface: `
+                <div class="input-group"><label>🖼️ اختر صورة (JPEG أو PNG)</label><input type="file" id="image_input" accept="image/*"></div>
+                <div class="flex-row">
+                    <div class="input-group"><label>📐 جودة الضغط (1-100)</label><input type="number" id="compress_quality" value="70" min="1" max="100"></div>
+                    <div class="input-group"><label>📏 العرض الجديد (بكسل, اختياري)</label><input type="number" id="compress_width" placeholder="مثال: 800"></div>
+                </div>
+                <button class="btn-primary" onclick="compressImage()">⬇️ ضغط وتحميل</button>
+                <div id="image_preview_area" class="result-box" style="display:none; padding:10px;">
+                    <img id="image_preview" src="" alt="معاينة" style="max-width:100%; max-height:200px; border-radius:12px;">
+                    <div class="sub-info" id="image_size_info"></div>
+                </div>
+                <div class="result-box">
+                    <span id="original_size">-</span> ← الحجم الأصلي | <span id="compressed_size">-</span> ← الحجم بعد الضغط
+                </div>
+            `,
+            js: function() {
+                let originalFile = null;
+                document.getElementById('image_input').addEventListener('change', function(e) {
+                    if (this.files && this.files[0]) {
+                        originalFile = this.files[0];
+                        let reader = new FileReader();
+                        reader.onload = function(ev) {
+                            document.getElementById('image_preview').src = ev.target.result;
+                            document.getElementById('image_preview_area').style.display = 'flex';
+                            document.getElementById('original_size').innerText = (originalFile.size / 1024).toFixed(
+                            2) + ' كيلوبايت';
+                            document.getElementById('compressed_size').innerText = 'جاري...';
+                        };
+                        reader.readAsDataURL(this.files[0]);
+                    }
+                });
+                window.compressImage = function() {
+                    if (!originalFile) { alert('اختر صورة أولاً'); return; }
+                    let quality = parseInt(document.getElementById('compress_quality').value) || 70;
+                    if (quality < 1) quality = 1;
+                    if (quality > 100) quality = 100;
+                    let maxWidth = parseInt(document.getElementById('compress_width').value) || 0;
+                    let reader = new FileReader();
+                    reader.onload = function(ev) {
+                        let img = new Image();
+                        img.onload = function() {
+                            let canvas = document.createElement('canvas');
+                            let ctx = canvas.getContext('2d');
+                            let width = img.width,
+                                height = img.height;
+                            if (maxWidth > 0 && width > maxWidth) { let ratio = maxWidth / width;
+                                width = maxWidth;
+                                height = height * ratio; }
+                            canvas.width = width;
+                            canvas.height = height;
+                            ctx.drawImage(img, 0, 0, width, height);
+                            let mimeType = originalFile.type || 'image/jpeg';
+                            if (mimeType === 'image/png') {
+                                canvas.toBlob(function(blob) { downloadAndDisplay(blob); }, 'image/png');
+                            } else {
+                                canvas.toBlob(function(blob) { downloadAndDisplay(blob); }, 'image/jpeg',
+                                    quality / 100);
+                            }
+                        };
+                        img.src = ev.target.result;
+                    };
+                    reader.readAsDataURL(originalFile);
+                };
 
-<script>
-    // تبديل التبويبات
-    function showTool(id) {
-        document.querySelectorAll('.tool').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.tabs button').forEach(el => el.classList.remove('active'));
-        document.getElementById(id).classList.add('active');
-        let idx = ['tab1','tab2','tab3','tab4','tab5','tab6','tab7','tab8'].indexOf(id);
-        if (idx !== -1) document.querySelectorAll('.tabs button')[idx].classList.add('active');
-    }
+                function downloadAndDisplay(blob) {
+                    let url = URL.createObjectURL(blob);
+                    document.getElementById('image_preview').src = url;
+                    document.getElementById('compressed_size').innerText = (blob.size / 1024).toFixed(2) +
+                        ' كيلوبايت';
+                    document.getElementById('image_preview_area').style.display = 'flex';
+                    let a = document.createElement('a');
+                    a.href = url;
+                    let name = originalFile.name.split('.');
+                    let ext = name.pop();
+                    a.download = name.join('.') + '_compressed.' + ext;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                }
+            }
+        }, {
+            id: 10,
+            icon: '🔄',
+            name: 'تحويل الصورة إلى Base64',
+            badge: 'الصور والتصميم',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> في عالم تطوير الويب، يُستخدم تنسيق Base64 لتضمين الصور مباشرة داخل ملفات CSS أو HTML، مما يقلل عدد طلبات الخادم ويسرع تحميل الصفحة في بعض الحالات. هذه الأداة تحول أي صورة إلى نص Base64 طويل يمكنك نسخه واستخدامه فوراً.</p>
+                <p><strong>التفاصيل:</strong> بعد اختيار الصورة، اضغط على زر التحويل وستظهر لك السلسلة النصية الطويلة. يمكنك نسخها بنقرة واحدة. تستخدم هذه التقنية بشكل خاص في تضمين الشعارات الصغيرة والأيقونات.</p>
+                <div class="highlight-box">💻 <span>للمطورين:</span> وفر طلبات HTTP واستخدم Base64 للصور الخفيفة لتحسين أداء تطبيقاتك.</p>
+            `,
+            interface: `
+                <div class="input-group"><label>🖼️ اختر صورة للتحويل</label><input type="file" id="base64_input" accept="image/*"></div>
+                <button class="btn-primary" onclick="convertToBase64()">🔄 تحويل إلى Base64</button>
+                <div class="result-box">
+                    <div id="base64_preview" style="display:none;"><img id="base64_img" src="" alt="معاينة" style="max-width:100%; max-height:150px; border-radius:12px; margin-bottom:10px;"></div>
+                    <span id="base64_output" style="font-size:12px; word-break:break-all; color:#334155;">-</span>
+                    <button class="btn-primary" id="base64_copy_btn" style="display:none; margin-top:10px; background:#e2e8f0; color:#0f172a;" onclick="copyBase64()">📋 نسخ النص</button>
+                </div>
+            `,
+            js: function() {
+                let base64String = '';
+                document.getElementById('base64_input').addEventListener('change', function(e) {
+                    if (this.files && this.files[0]) {
+                        let reader = new FileReader();
+                        reader.onload = function(ev) {
+                            document.getElementById('base64_img').src = ev.target.result;
+                            document.getElementById('base64_preview').style.display = 'block';
+                            base64String = ev.target.result;
+                            document.getElementById('base64_output').innerText =
+                            'جاهز للتحويل... اضغط على زر التحويل.';
+                            document.getElementById('base64_copy_btn').style.display = 'none';
+                        };
+                        reader.readAsDataURL(this.files[0]);
+                    }
+                });
+                window.convertToBase64 = function() {
+                    if (!base64String) { alert('اختر صورة أولاً'); return; }
+                    document.getElementById('base64_output').innerText = base64String;
+                    document.getElementById('base64_copy_btn').style.display = 'block';
+                };
+                window.copyBase64 = function() {
+                    navigator.clipboard.writeText(document.getElementById('base64_output').innerText).then(() => {
+                        alert('✅ تم نسخ النص إلى الحافظة');
+                    }).catch(() => {
+                        alert('⚠️ فشل النسخ، حاول يدوياً');
+                    });
+                };
+            }
+        }, {
+            id: 11,
+            icon: '🎨',
+            name: 'مولد الألوان العشوائية',
+            badge: 'الصور والتصميم',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> اختيار الألوان المناسبة هو فن بحد ذاته. تقدم لك هذه الأداة ألواناً عشوائية جذابة مع عرضها بشكل مرئي، وتوفر لك كود Hex و RGB لاستخدامها مباشرة في مشاريعك التصميمية أو البرمجية.</p>
+                <p><strong>التفاصيل:</strong> كل مرة تضغط فيها على زر التوليد، تحصل على لون جديد تماماً. يمكنك نسخ كود Hex بنقرة واحدة لاستخدامه في CSS أو برامج التصميم مثل Figma و Photoshop.</p>
+                <div class="highlight-box">🌈 <span>للمصممين:</span> كسر حاجز الملل الإبداعي وابحث عن الإلهام البصري من خلال الألوان العشوائية المذهلة.</p>
+            `,
+            interface: `
+                <button class="btn-primary" onclick="genColor()">🎨 ولّد لوناً عشوائياً</button>
+                <div class="result-box">
+                    <div class="color-preview" id="color_preview" style="width:80px; height:80px; border-radius:50%; background:#4f46e5; margin:0 auto 15px; border:4px solid #e2e8f0;"></div>
+                    <div>Hex: <span id="color_hex" style="font-weight:700;">#4f46e5</span></div>
+                    <div>RGB: <span id="color_rgb" style="font-weight:700;">(79, 70, 229)</span></div>
+                    <button class="btn-primary" style="margin-top:10px; background:#e2e8f0; color:#0f172a;" onclick="copyColor()">📋 نسخ Hex</button>
+                </div>
+            `,
+            js: function() {
+                let currentColor = '#4f46e5';
+                window.genColor = function() {
+                    let r = Math.floor(Math.random() * 256);
+                    let g = Math.floor(Math.random() * 256);
+                    let b = Math.floor(Math.random() * 256);
+                    let hex = '#' + [r, g, b].map(c => c.toString(16).padStart(2, '0')).join('');
+                    currentColor = hex;
+                    document.getElementById('color_preview').style.background = hex;
+                    document.getElementById('color_hex').innerText = hex;
+                    document.getElementById('color_rgb').innerText = `(${r}, ${g}, ${b})`;
+                };
+                window.copyColor = function() {
+                    navigator.clipboard.writeText(currentColor).then(() => {
+                        alert('✅ تم نسخ اللون: ' + currentColor);
+                    }).catch(() => {
+                        alert('⚠️ فشل النسخ');
+                    });
+                };
+            }
+        }, {
+            id: 12,
+            icon: '📱',
+            name: 'مولد QR Code',
+            badge: 'الصور والتصميم',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> رموز QR أصبحت جزءاً لا يتجزأ من حياتنا الرقمية، تستخدم للمدفوعات، مشاركة الروابط، وعرض معلومات الاتصال. هذه الأداة تنشئ رمز QR فورياً من أي نص أو رابط تقوم بإدخاله.</p>
+                <p><strong>التفاصيل:</strong> تستخدم الأداة واجهة برمجة تطبيقات مجانية لتوليد رمز استجابة سريعة عالي الجودة. كل ما عليك فعله هو كتابة النص (مثل رابط موقعك) والضغط على زر التوليد. يمكنك تحميل الصورة أو استخدامها فوراً.</p>
+                <div class="highlight-box">📲 <span>لأصحاب الأعمال:</span> ضع رمز QR على بطاقاتك أو منتجاتك لتوجيه العملاء مباشرة إلى موقعك الإلكتروني.</p>
+            `,
+            interface: `
+                <div class="input-group"><label>📱 أدخل النص أو الرابط</label><input type="text" id="qr_text" placeholder="https://example.com" value="https://asralkt-hub.github.io/percentage-calculator/"></div>
+                <button class="btn-primary" onclick="generateQR()">أنشئ رمز QR</button>
+                <div class="result-box" id="qr_result">
+                    <div id="qr_placeholder">سيظهر الرمز هنا</div>
+                    <div id="qr_image_container" style="display:none; margin-top:10px;"></div>
+                </div>
+            `,
+            js: function() {
+                window.generateQR = function() {
+                    let text = document.getElementById('qr_text').value.trim();
+                    if (!text) { alert('أدخل نصاً أو رابطاً'); return; }
+                    let qrContainer = document.getElementById('qr_image_container');
+                    let placeholder = document.getElementById('qr_placeholder');
+                    placeholder.style.display = 'none';
+                    qrContainer.style.display = 'block';
+                    qrContainer.innerHTML =
+                        `<img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(text)}" alt="QR Code" style="max-width:100%; border-radius:16px;">`;
+                };
+            }
+        }, {
+            id: 13,
+            icon: '⏱️',
+            name: 'مؤقت بومودورو',
+            badge: 'الإنتاجية والتوقيت',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> تقنية بومودورو هي إحدى أشهر استراتيجيات إدارة الوقت، تعتمد على فترات تركيز مكثفة (25 دقيقة) تليها فترات راحة قصيرة. تساعدك على زيادة الإنتاجية وتقليل التشتت الذهني.</p>
+                <p><strong>التفاصيل:</strong> يمكنك الاختيار بين أوضاع: <strong>بومودورو</strong> (25 دقيقة تركيز)، <strong>راحة قصيرة</strong> (5 دقائق)، <strong>راحة طويلة</strong> (15 دقيقة)، أو وضع <strong>مخصص</strong> لتحديد وقتك بنفسك. المؤقت يعمل مع مؤثرات صوتية وتنبيهات بصرية.</p>
+                <div class="highlight-box">🧠 <span>للطلاب والمبرمجين:</span> استخدم هذه التقنية لتحويل جلسات الدراسة أو العمل إلى كتل زمنية مركزة تضاعف إنتاجيتك.</p>
+            `,
+            interface: `
+                <div class="flex-row">
+                    <div class="input-group"><label>⏱️ وضع المؤقت</label>
+                        <select id="timer_mode" onchange="resetTimer()">
+                            <option value="pomodoro">بومودورو (25 دقيقة)</option>
+                            <option value="short">راحة قصيرة (5 دقائق)</option>
+                            <option value="long">راحة طويلة (15 دقيقة)</option>
+                            <option value="custom">مخصص</option>
+                        </select>
+                    </div>
+                    <div class="input-group" id="custom_min_group" style="display:none;"><label>🕒 دقائق</label><input type="number" id="custom_min" value="10" min="1" max="120"></div>
+                </div>
+                <div class="timer-display" style="font-size:4rem; font-weight:800; text-align:center; color:#0f172a; letter-spacing:5px; margin:15px 0;" id="timer_display">25:00</div>
+                <div class="flex-row" style="justify-content:center;">
+                    <button class="btn-primary" style="width:auto; padding:12px 30px; background:#4f46e5;" onclick="startTimer()">▶️ بدء</button>
+                    <button class="btn-primary" style="width:auto; padding:12px 30px; background:#f59e0b;" onclick="pauseTimer()">⏸️ إيقاف</button>
+                    <button class="btn-primary" style="width:auto; padding:12px 30px; background:#ef4444;" onclick="resetTimer()">⏹️ إعادة</button>
+                </div>
+                <div class="result-box" style="margin-top:15px;">الحالة: <span id="timer_status" style="font-weight:700;">جاهز</span></div>
+            `,
+            js: function() {
+                let timerInterval = null;
+                let totalSeconds = 1500;
+                let remainingSeconds = 1500;
+                let isRunning = false;
 
-    // 1. النسبة
-    function calcPercent() {
-        let part = parseFloat(document.getElementById('p_part').value);
-        let total = parseFloat(document.getElementById('p_total').value);
-        if (!total || total === 0) { document.getElementById('p_result').innerText = 'خطأ (القسمة على صفر)'; return; }
-        if (isNaN(part) || isNaN(total)) { document.getElementById('p_result').innerText = 'أدخل أرقاماً'; return; }
-        document.getElementById('p_result').innerText = ((part / total) * 100).toFixed(2) + '%';
-    }
+                function updateTimerDisplay() {
+                    let mins = Math.floor(remainingSeconds / 60);
+                    let secs = remainingSeconds % 60;
+                    document.getElementById('timer_display').innerText = String(mins).padStart(2, '0') + ':' + String(
+                        secs).padStart(2, '0');
+                }
 
-    // 2. عداد النص
-    function countText() {
-        let txt = document.getElementById('text_area').value;
-        document.getElementById('char_count').innerText = txt.length;
-        document.getElementById('word_count').innerText = txt.trim() ? txt.trim().split(/\s+/).length : 0;
-    }
+                function getTimerDuration() {
+                    let mode = document.getElementById('timer_mode').value;
+                    if (mode === 'pomodoro') return 25 * 60;
+                    if (mode === 'short') return 5 * 60;
+                    if (mode === 'long') return 15 * 60;
+                    if (mode === 'custom') { let mins = parseInt(document.getElementById('custom_min').value) || 10;
+                        return mins * 60; }
+                    return 1500;
+                }
+                window.resetTimer = function() {
+                    if (timerInterval) { clearInterval(timerInterval);
+                        timerInterval = null; }
+                    isRunning = false;
+                    let mode = document.getElementById('timer_mode').value;
+                    document.getElementById('custom_min_group').style.display = (mode === 'custom') ? 'block' : 'none';
+                    totalSeconds = getTimerDuration();
+                    remainingSeconds = totalSeconds;
+                    updateTimerDisplay();
+                    document.getElementById('timer_status').innerText = 'جاهز';
+                };
+                window.startTimer = function() {
+                    if (isRunning) return;
+                    if (remainingSeconds <= 0) window.resetTimer();
+                    isRunning = true;
+                    document.getElementById('timer_status').innerText = 'يعمل...';
+                    if (timerInterval) clearInterval(timerInterval);
+                    timerInterval = setInterval(() => {
+                        if (remainingSeconds > 0) { remainingSeconds--;
+                            updateTimerDisplay(); } else { clearInterval(timerInterval);
+                            timerInterval = null;
+                            isRunning = false;
+                            document.getElementById('timer_status').innerText = '⏰ انتهى!';
+                            alert('⏰ انتهى الوقت!'); }
+                    }, 1000);
+                };
+                window.pauseTimer = function() {
+                    if (!isRunning) return;
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    isRunning = false;
+                    document.getElementById('timer_status').innerText = 'متوقف مؤقتاً';
+                };
+                document.getElementById('timer_mode').addEventListener('change', window.resetTimer);
+                window.resetTimer();
+            }
+        }, {
+            id: 14,
+            icon: '🎂',
+            name: 'حاسبة العمر',
+            badge: 'الإنتاجية والتوقيت',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> حساب العمر بالضبط هو أمر نحتاجه في العديد من المواقف: تعبئة النماذج الرسمية، حساب الفروق العمرية، أو حتى في المناسبات الشخصية. توفر لك هذه الأداة عمرك بالسنوات بناءً على تاريخ ميلادك.</p>
+                <p><strong>التفاصيل:</strong> قم باختيار تاريخ ميلادك من منتقي التاريخ، وستقوم الأداة بحساب الفرق بين تاريخ الميلاد والتاريخ الحالي بالسنوات. النتيجة دقيقة وتعكس عمرك الفعلي في هذه اللحظة.</p>
+                <div class="highlight-box">📋 <span>لموظفي الموارد البشرية:</span> استخدمها لحساب أعمار المتقدمين للوظائف بسرعة ودقة.</p>
+            `,
+            interface: `
+                <div class="input-group"><label>🎂 أدخل تاريخ ميلادك</label><input type="date" id="birth_date"></div>
+                <button class="btn-primary" onclick="calcAge()">احسب عمري</button>
+                <div class="result-box">عمرك: <span id="age_result" style="font-size:32px; font-weight:800; color:#4f46e5;">0</span> سنة</div>
+            `,
+            js: function() {
+                window.calcAge = function() {
+                    let birth = document.getElementById('birth_date').value;
+                    if (!birth) { document.getElementById('age_result').innerText = 'اختر تاريخاً'; return; }
+                    let diff = Date.now() - new Date(birth).getTime();
+                    let age = new Date(diff);
+                    document.getElementById('age_result').innerText = Math.abs(age.getUTCFullYear() - 1970);
+                };
+            }
+        }, {
+            id: 15,
+            icon: '📅',
+            name: 'حاسبة فرق التاريخ',
+            badge: 'الإنتاجية والتوقيت',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> كثيراً ما نحتاج إلى معرفة عدد الأيام المتبقية لمناسبة معينة، أو حساب الفترة بين حدثين. هذه الأداة تحسب الفرق بالأيام بين أي تاريخين تختارهما.</p>
+                <p><strong>التفاصيل:</strong> اختر التاريخ الأول والثاني، ثم اضغط على حساب. ستظهر لك النتيجة بعدد الأيام الفاصلة بينهما. هذه الأداة مثالية لتخطيط المشاريع، حساب الإجازات، أو متابعة المواعيد النهائية.</p>
+                <div class="highlight-box">🗓️ <span>للمديرين:</span> استخدمها لحساب المدة الزمنية للمشاريع وتوزيع المهام بدقة.</p>
+            `,
+            interface: `
+                <div class="flex-row">
+                    <div class="input-group"><label>📅 التاريخ الأول</label><input type="date" id="date1"></div>
+                    <div class="input-group"><label>📅 التاريخ الثاني</label><input type="date" id="date2"></div>
+                </div>
+                <button class="btn-primary" onclick="calcDateDiff()">احسب الفرق</button>
+                <div class="result-box">الفرق: <span id="diff_result" style="font-size:32px; font-weight:800; color:#4f46e5;">0</span> يوم</div>
+            `,
+            js: function() {
+                window.calcDateDiff = function() {
+                    let d1 = document.getElementById('date1').value;
+                    let d2 = document.getElementById('date2').value;
+                    if (!d1 || !d2) { document.getElementById('diff_result').innerText = 'اختر تاريخين'; return; }
+                    let diff = Math.abs(new Date(d2) - new Date(d1));
+                    let days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+                    document.getElementById('diff_result').innerText = days;
+                };
+            }
+        }, {
+            id: 16,
+            icon: '🌍',
+            name: 'محول التوقيت بين المدن',
+            badge: 'الإنتاجية والتوقيت',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> في عالم الأعمال العالمي، التنسيق بين مناطق زمنية مختلفة أمر بالغ الأهمية. تتيح لك هذه الأداة معرفة الوقت الحالي في مدينتين مختلفتين، وحساب فارق الساعات بينهما بدقة.</p>
+                <p><strong>التفاصيل:</strong> اختر مدينتك الحالية والمدينة الهدف من القائمة المنسدلة (تدعم 15 مدينة رئيسية). ستظهر لك الساعة الحالية في كلا المدينتين مع فارق التوقيت بالساعات. مثالية للاجتماعات الدولية والسفر.</p>
+                <div class="highlight-box">✈️ <span>للمسافرين ورجال الأعمال:</span> تجنب أخطاء التوقيت وخطط لاتصالاتك الدولية بثقة.</p>
+            `,
+            interface: `
+                <div class="flex-row">
+                    <div class="input-group"><label>🌍 المدينة الحالية</label>
+                        <select id="city_from">
+                            <option value="Asia/Riyadh" selected>الرياض (+3)</option>
+                            <option value="Asia/Dubai">دبي (+4)</option>
+                            <option value="Asia/Kuwait">الكويت (+3)</option>
+                            <option value="Africa/Cairo">القاهرة (+2)</option>
+                            <option value="Europe/London">لندن (0)</option>
+                            <option value="America/New_York">نيويورك (-4)</option>
+                            <option value="Asia/Tokyo">طوكيو (+9)</option>
+                        </select>
+                    </div>
+                    <div class="input-group"><label>🌍 المدينة الهدف</label>
+                        <select id="city_to">
+                            <option value="Asia/Riyadh">الرياض (+3)</option>
+                            <option value="Asia/Dubai" selected>دبي (+4)</option>
+                            <option value="Asia/Kuwait">الكويت (+3)</option>
+                            <option value="Africa/Cairo">القاهرة (+2)</option>
+                            <option value="Europe/London">لندن (0)</option>
+                            <option value="America/New_York">نيويورك (-4)</option>
+                            <option value="Asia/Tokyo">طوكيو (+9)</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="convertTime()">🔄 حوّل التوقيت</button>
+                <div class="result-box">
+                    <div>⏰ حالياً: <span id="time_from" style="font-weight:700;">-</span></div>
+                    <div>⏰ في المدينة الهدف: <span id="time_to" style="font-weight:700;">-</span></div>
+                    <div class="sub-info">الفارق: <span id="time_diff" style="font-weight:700;">-</span> ساعة</div>
+                </div>
+            `,
+            js: function() {
+                window.convertTime = function() {
+                    let from = document.getElementById('city_from').value;
+                    let to = document.getElementById('city_to').value;
+                    let now = new Date();
+                    let options = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
+                        timeZone: from };
+                    let timeFrom = new Intl.DateTimeFormat('ar', options).format(now);
+                    options.timeZone = to;
+                    let timeTo = new Intl.DateTimeFormat('ar', options).format(now);
+                    let diff = (new Date(now.toLocaleString('en-US', { timeZone: to })) - new Date(now.toLocaleString(
+                        'en-US', { timeZone: from }))) / (1000 * 60 * 60);
+                    let diffStr = diff >= 0 ? '+' + diff.toFixed(1) : diff.toFixed(1);
+                    document.getElementById('time_from').innerText = timeFrom;
+                    document.getElementById('time_to').innerText = timeTo;
+                    document.getElementById('time_diff').innerText = diffStr;
+                };
+            }
+        }, {
+            id: 17,
+            icon: '💰',
+            name: 'حاسبة الإكرامية وتقسيم الفاتورة',
+            badge: 'الإنتاجية والتوقيت',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> عند الخروج لتناول الطعام مع الأصدقاء، غالباً ما نشعر بالحيرة عند حساب الإكرامية وتقسيم الفاتورة. هذه الأداة تحل هذه المشكلة بذكاء: تحسب الإكرامية بنسبة محددة، المجموع الكلي، ونصيب كل شخص.</p>
+                <p><strong>التفاصيل:</strong> أدخل قيمة الفاتورة، نسبة الإكرامية (افتراضياً 15%)، وعدد الأشخاص. ستحصل على: قيمة الإكرامية، المجموع الكلي (فاتورة + إكرامية)، والمبلغ الذي يدفعه كل شخص. مثالية للعشاء الجماعي.</p>
+                <div class="highlight-box">🍽️ <span>للمجموعات:</span> أنهِ الجدل حول من يدفع كم، واجعل الحساب دقيقاً وعادلاً للجميع.</p>
+            `,
+            interface: `
+                <div class="flex-row">
+                    <div class="input-group"><label>💰 قيمة الفاتورة</label><input type="number" id="tip_bill" placeholder="مثال: 100" step="any"></div>
+                    <div class="input-group"><label>🔢 نسبة الإكرامية (%)</label><input type="number" id="tip_percent" value="15" min="0" max="50"></div>
+                    <div class="input-group"><label>👥 عدد الأشخاص</label><input type="number" id="tip_people" value="1" min="1"></div>
+                </div>
+                <button class="btn-primary" onclick="calcTip()">احسب الإكرامية</button>
+                <div class="result-box">
+                    <div>💵 الإكرامية: <span id="tip_amount" style="font-weight:700;">0</span></div>
+                    <div>💰 المجموع الكلي: <span id="tip_total" style="font-weight:700;">0</span></div>
+                    <div>👤 نصيب كل شخص: <span id="tip_per_person" style="font-weight:700;">0</span></div>
+                </div>
+            `,
+            js: function() {
+                window.calcTip = function() {
+                    let bill = parseFloat(document.getElementById('tip_bill').value) || 0;
+                    let percent = parseFloat(document.getElementById('tip_percent').value) || 0;
+                    let people = parseInt(document.getElementById('tip_people').value) || 1;
+                    if (people < 1) people = 1;
+                    let tip = bill * (percent / 100);
+                    let total = bill + tip;
+                    let perPerson = total / people;
+                    document.getElementById('tip_amount').innerText = tip.toFixed(2);
+                    document.getElementById('tip_total').innerText = total.toFixed(2);
+                    document.getElementById('tip_per_person').innerText = perPerson.toFixed(2);
+                };
+            }
+        }, {
+            id: 18,
+            icon: '🖥️',
+            name: 'كاشف الجهاز والمتصفح',
+            badge: 'الإنتاجية والتوقيت',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> كم مرة احتجت إلى معرفة تفاصيل جهازك أو متصفحك لحل مشكلة تقنية؟ هذه الأداة تكشف لك كل شيء عن جهازك ومتصفحك في ثوانٍ.</p>
+                <p><strong>التفاصيل:</strong> تعرض الأداة: اسم المتصفح، نظام التشغيل، نوع الجهاز (جوال/حاسوب)، دقة الشاشة، اللغة المفضلة، و<strong>User-Agent</strong> الكامل (وهو نص طويل يستخدمه المطورون لتحديد بيئة المستخدم).</p>
+                <div class="highlight-box">🔧 <span>للمطورين وفرق الدعم:</span> استخدمها لمعرفة بيئة العميل بسرعة عند استقبال شكاوى فنية.</p>
+            `,
+            interface: `
+                <button class="btn-primary" onclick="detectDevice()">🖥️ كشف معلومات جهازي</button>
+                <div class="result-box" style="text-align:right;">
+                    <div>📌 المتصفح: <span id="detect_browser" style="font-weight:700;">-</span></div>
+                    <div>📌 نظام التشغيل: <span id="detect_os" style="font-weight:700;">-</span></div>
+                    <div>📌 نوع الجهاز: <span id="detect_device" style="font-weight:700;">-</span></div>
+                    <div>📌 دقة الشاشة: <span id="detect_screen" style="font-weight:700;">-</span></div>
+                    <div>📌 اللغة: <span id="detect_lang" style="font-weight:700;">-</span></div>
+                    <div>📌 الـ User-Agent: <span id="detect_ua" style="font-size:11px; word-break:break-all;">-</span></div>
+                </div>
+            `,
+            js: function() {
+                window.detectDevice = function() {
+                    let ua = navigator.userAgent;
+                    let browser = '';
+                    if (ua.includes('Chrome')) browser = 'Chrome';
+                    else if (ua.includes('Firefox')) browser = 'Firefox';
+                    else if (ua.includes('Safari')) browser = 'Safari';
+                    else if (ua.includes('Edge')) browser = 'Edge';
+                    else browser = 'غير معروف';
+                    let os = '';
+                    if (ua.includes('Windows')) os = 'Windows';
+                    else if (ua.includes('Mac')) os = 'macOS';
+                    else if (ua.includes('Linux')) os = 'Linux';
+                    else if (ua.includes('Android')) os = 'Android';
+                    else if (ua.includes('iPhone') || ua.includes('iPad')) os = 'iOS';
+                    else os = 'غير معروف';
+                    let device = /Mobile|Android|iPhone|iPad/i.test(ua) ? 'جوال / جهاز لوحي' : 'حاسوب مكتبي';
+                    document.getElementById('detect_browser').innerText = browser;
+                    document.getElementById('detect_os').innerText = os;
+                    document.getElementById('detect_device').innerText = device;
+                    document.getElementById('detect_screen').innerText = window.screen.width + 'x' + window.screen.height;
+                    document.getElementById('detect_lang').innerText = navigator.language || navigator.languages?.[0] ||
+                        '-';
+                    document.getElementById('detect_ua').innerText = ua;
+                };
+            }
+        }, {
+            id: 19,
+            icon: '🔊',
+            name: 'تحويل النص إلى كلام (TTS)',
+            badge: 'الإنتاجية والتوقيت',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> تحويل النص إلى كلام هو تقنية ثورية تساعد ضعاف البصر، وتسهل تعدد المهام، وتجعل المحتوى النصي أكثر وصولاً. هذه الأداة تقرأ أي نص تكتبه بصوت بشري طبيعي.</p>
+                <p><strong>التفاصيل:</strong> تعتمد على واجهة برمجة التطبيقات المدمجة في المتصفح (Web Speech API). يمكنك كتابة أي نص عربي، وتستمع إليه بصوت واضح. سرعة الصوت مناسبة للفهم، وتدعم اللغة العربية الفصحى.</p>
+                <div class="highlight-box">🎧 <span>للمتعلمين:</span> استخدمها للاستماع إلى مقالاتك المفضلة أو ملاحظاتك الدراسية أثناء القيام بمهام أخرى.</p>
+            `,
+            interface: `
+                <div class="input-group"><label>🔊 اكتب النص المراد قراءته</label><textarea id="tts_text" rows="4" style="width:100%; padding:14px; border-radius:18px; border:2px solid #e9edf4; font-size:16px; background:#fafcff;" placeholder="اكتب النص هنا..."></textarea></div>
+                <button class="btn-primary" onclick="speakText()">🔊 استمع للنص</button>
+                <div class="result-box">الحالة: <span id="tts_status" style="font-weight:700;">جاهز</span></div>
+            `,
+            js: function() {
+                window.speakText = function() {
+                    let text = document.getElementById('tts_text').value;
+                    if (!text.trim()) { alert('أدخل نصاً أولاً'); return; }
+                    if (!window.speechSynthesis) { document.getElementById('tts_status').innerText =
+                            'متصفحك لا يدعم هذه الميزة'; return; }
+                    let utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'ar-SA';
+                    utterance.rate = 0.9;
+                    window.speechSynthesis.speak(utterance);
+                    document.getElementById('tts_status').innerText = '⏳ جاري القراءة...';
+                    utterance.onend = function() { document.getElementById('tts_status').innerText = '✅ انتهى'; };
+                    utterance.onerror = function() { document.getElementById('tts_status').innerText =
+                            '❌ خطأ في التشغيل'; };
+                };
+            }
+        }, {
+            id: 20,
+            icon: '🔐',
+            name: 'مولد كلمات مرور قوية',
+            badge: 'الإنتاجية والتوقيت',
+            description: `
+                <p><strong>لماذا هذه الأداة؟</strong> في عصر الاختراقات الإلكترونية، تعتبر كلمة المرور القوية خط الدفاع الأول لحماية حساباتك. تولد هذه الأداة كلمات مرور عشوائية ومعقدة تحتوي على أحرف كبيرة وصغيرة وأرقام ورموز خاصة.</p>
+                <p><strong>التفاصيل:</strong> يمكنك تحديد طول الكلمة (من 4 إلى 32 حرفاً). تعتمد الأداة على توليد عشوائي قوي، مما يجعل من المستحيل تقريباً تخمينها. تستخدم مجموعة واسعة من الأحرف: ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=</p>
+                <div class="highlight-box">🛡️ <span>لجميع المستخدمين:</span> استخدم كلمات المرور المولدة لحماية بريدك الإلكتروني، حسابات التواصل الاجتماعي، ومحافظك الرقمية.</p>
+            `,
+            interface: `
+                <div class="input-group"><label>🔐 طول الكلمة (4-32)</label><input type="number" id="pass_len" value="16" min="4" max="32"></div>
+                <button class="btn-primary" onclick="genPassword()">أنشئ كلمة مرور</button>
+                <div class="result-box"><span id="pass_result" style="font-size:28px; font-weight:800; color:#4f46e5; word-break:break-all;">اضغط للإنشاء</span></div>
+            `,
+            js: function() {
+                window.genPassword = function() {
+                    let len = parseInt(document.getElementById('pass_len').value) || 16;
+                    if (len < 4) len = 4;
+                    if (len > 32) len = 32;
+                    let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=';
+                    let pass = '';
+                    for (let i = 0; i < len; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
+                    document.getElementById('pass_result').innerText = pass;
+                };
+            }
+        }];
 
-    // 3. محول العملات
-    async function convertCurrencyLive() {
-        let amount = parseFloat(document.getElementById('amount').value) || 1;
-        let from = document.getElementById('from_currency').value.toUpperCase().trim();
-        let to = document.getElementById('to_currency').value.toUpperCase().trim();
-        let resultSpan = document.getElementById('converted_amount');
-        let rateInfo = document.getElementById('rate_info');
-        if (!from || !to) { resultSpan.innerText = '⚠️ أدخل رمزاً'; rateInfo.innerText = 'مثل: USD, SAR'; return; }
-        resultSpan.innerText = '⏳ جاري...';
-        rateInfo.innerText = '';
-        try {
-            let res = await fetch(`https://api.frankfurter.app/latest?from=${from}&to=${to}`);
-            if (!res.ok) throw new Error('خطأ');
-            let data = await res.json();
-            let rate = data.rates[to];
-            resultSpan.innerText = (amount * rate).toFixed(2) + ' ' + to;
-            rateInfo.innerText = `سعر الصرف: 1 ${from} = ${rate.toFixed(4)} ${to}`;
-        } catch {
-            // أسعار تقريبية احتياطية
-            let fallback = { USD:1, SAR:3.75, AED:3.67, EGP:48, EUR:0.92, GBP:0.79, TRY:34, JPY:148, CNY:7.24, KWD:0.31 };
-            if (fallback[from] && fallback[to]) {
-                let rate = fallback[to] / fallback[from];
-                resultSpan.innerText = (amount * rate).toFixed(2) + ' ' + to + ' (تقريبي)';
-                rateInfo.innerText = '⚠️ سعر تقريبي (راجع اتصالك)';
-            } else { resultSpan.innerText = '⚠️ خطأ في الرمز'; rateInfo.innerText = 'تأكد من الرمز'; }
+        // ================================================================
+        //  منطق تبديل الأدوات وعرضها
+        // ================================================================
+        let currentToolId = 1;
+
+        function switchTool(id) {
+            currentToolId = id;
+            // تحديث القائمة الجانبية
+            document.querySelectorAll('.tool-item').forEach(el => el.classList.remove('active'));
+            document.getElementById(`tool-item-${id}`).classList.add('active');
+
+            // البحث عن بيانات الأداة
+            const tool = toolsData.find(t => t.id === id);
+            if (!tool) return;
+
+            // بناء المحتوى
+            const main = document.getElementById('mainContent');
+            main.innerHTML = `
+                <div class="tool-detail-card">
+                    <div class="header-section">
+                        <div class="badge">${tool.badge}</div>
+                        <h2><span class="emoji-big">${tool.icon}</span> ${tool.name}</h2>
+                    </div>
+                    <div class="tool-description">
+                        ${tool.description}
+                    </div>
+                    <div class="tool-interface">
+                        ${tool.interface}
+                    </div>
+                </div>
+            `;
+
+            // تنفيذ JavaScript الخاص بالأداة (لربط الأزرار والدوال)
+            if (tool.js) {
+                // مسح أي دوال قديمة لتجنب التعارض
+                // نضيف الدوال الجديدة في window
+                tool.js();
+                // إعادة تهيئة أي عناصر خاصة بالأداة (مثل المؤقت)
+                if (id === 13) {
+                    // إعادة تعيين المؤقت إذا كانت الأداة هي المؤقت
+                    setTimeout(() => {
+                        if (typeof resetTimer === 'function') resetTimer();
+                    }, 50);
+                }
+                if (id === 15 || id === 14) {
+                    // إعادة ضبط التواريخ الافتراضية
+                    setTimeout(() => {
+                        let today = new Date().toISOString().split('T')[0];
+                        let date1 = document.getElementById('date1');
+                        let date2 = document.getElementById('date2');
+                        let birth = document.getElementById('birth_date');
+                        if (date1) date1.value = today;
+                        if (date2) date2.value = today;
+                        if (birth) birth.value = new Date(new Date().setFullYear(new Date().getFullYear() - 20))
+                            .toISOString().split('T')[0];
+                    }, 50);
+                }
+                if (id === 18) {
+                    setTimeout(() => { if (typeof detectDevice === 'function') detectDevice(); }, 50);
+                }
+                if (id === 16) {
+                    setTimeout(() => { if (typeof convertTime === 'function') convertTime(); }, 50);
+                }
+                if (id === 11) {
+                    setTimeout(() => { if (typeof genColor === 'function') genColor(); }, 50);
+                }
+            }
+
+            // تمرير إلى الأعلى
+            main.scrollTop = 0;
         }
-    }
 
-    // 4. مولد كلمات
-    function genPassword() {
-        let len = parseInt(document.getElementById('pass_len').value) || 14;
-        if (len < 4) len = 4; if (len > 32) len = 32;
-        let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=';
-        let pass = '';
-        for (let i = 0; i < len; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
-        document.getElementById('pass_result').innerText = pass;
-    }
-
-    // 5. محول وحدات شامل
-    function convertUnits() {
-        let type = document.getElementById('convert_type').value;
-        let val = parseFloat(document.getElementById('unit_value').value) || 0;
-        let result = '';
-        if (type === 'length') result = (val * 3.28084).toFixed(3) + ' قدم | ' + (val * 39.3701).toFixed(3) + ' بوصة';
-        else if (type === 'weight') result = (val * 2.20462).toFixed(3) + ' رطل';
-        else if (type === 'temp') result = ((val * 9/5) + 32).toFixed(2) + ' °F';
-        document.getElementById('unit_result').innerText = result;
-    }
-
-    // 6. حاسبة العمر
-    function calcAge() {
-        let birth = document.getElementById('birth_date').value;
-        if (!birth) { document.getElementById('age_result').innerText = 'اختر تاريخاً'; return; }
-        let diff = Date.now() - new Date(birth).getTime();
-        let age = new Date(diff);
-        document.getElementById('age_result').innerText = Math.abs(age.getUTCFullYear() - 1970);
-    }
-
-    // 7. الفرق بين تاريخين
-    function calcDateDiff() {
-        let d1 = document.getElementById('date1').value;
-        let d2 = document.getElementById('date2').value;
-        if (!d1 || !d2) { document.getElementById('diff_result').innerText = 'اختر تاريخين'; return; }
-        let diff = Math.abs(new Date(d2) - new Date(d1));
-        let days = Math.ceil(diff / (1000 * 60 * 60 * 24));
-        document.getElementById('diff_result').innerText = days + ' يوم';
-    }
-
-    // 8. مولد لوريم
-    function genLorem() {
-        let count = parseInt(document.getElementById('para_count').value) || 3;
-        if (count < 1) count = 1; if (count > 10) count = 10;
-        let lorem = "لوريم إيبسوم هو نص شائع يستخدم في صناعة الطباعة والتنضيد. بدأ استخدام هذا النص في القرن الخامس عشر عندما قامت آلة طباعة بنشر ورقات تحتوي على مقاطع نصية. هذا النص ليس نصاً عشوائياً بل له جذور في الأدب اللاتيني الكلاسيكي. يعود تاريخ النص إلى عام 45 قبل الميلاد. على مر السنين، تطور النص وظهرت منه إصدارات متعددة.";
-        let paragraphs = [];
-        for (let i = 0; i < count; i++) {
-            paragraphs.push(lorem + (i+1));
-        }
-        document.getElementById('lorem_result').innerText = paragraphs.join('\n\n');
-    }
-
-    // ضبط التاريخ الافتراضي لحاسبة العمر
-    document.addEventListener('DOMContentLoaded', function() {
-        let today = new Date().toISOString().split('T')[0];
-        document.getElementById('date1').value = today;
-        document.getElementById('date2').value = today;
-        document.getElementById('birth_date').value = new Date(new Date().setFullYear(new Date().getFullYear() - 20)).toISOString().split('T')[0];
-    });
-</script>
+        // ================================================================
+        //  تحميل الأداة الافتراضية (الأولى)
+        // ================================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            switchTool(1);
+            // إضافة مستمع لتحديث تلقائي لحاسبة العمر والفرق عند تغيير التاريخ
+        });
+    </script>
 </body>
 </html>
