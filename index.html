@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>بوابة الأدوات الذكية - مجموعة أدوات مجانية</title>
+    <meta name="description" content="بوابة أدوات مجانية: حاسبة النسبة المئوية، عداد النص، محول عملات بأسعار حقيقية، مولد كلمات مرور، ومحول الطول.">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-        body { background: #f4f6f9; padding: 20px; direction: rtl; }
-        .container { max-width: 800px; margin: auto; background: white; padding: 25px; border-radius: 28px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
-        h1 { font-size: 28px; color: #1e293b; border-right: 5px solid #4f46e5; padding-right: 15px; margin-bottom: 10px; }
+        body { background: #f4f6f9; padding: 20px; direction: rtl; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .container { max-width: 820px; margin: auto; background: white; padding: 30px; border-radius: 28px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); width: 100%; }
+        h1 { font-size: 28px; color: #1e293b; border-right: 5px solid #4f46e5; padding-right: 15px; margin-bottom: 8px; }
         .sub { color: #64748b; margin-bottom: 25px; font-size: 15px; }
         .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; }
         .tabs button { padding: 10px 18px; border: none; border-radius: 40px; background: #f1f5f9; color: #334155; font-weight: 600; cursor: pointer; transition: 0.3s; font-size: 14px; }
@@ -18,14 +19,16 @@
         @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         .input-group { margin-bottom: 15px; }
         .input-group label { display: block; font-weight: 600; color: #0f172a; margin-bottom: 5px; font-size: 14px; }
-        .input-group input, .input-group select { width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 14px; font-size: 16px; transition: 0.3s; }
-        .input-group input:focus { border-color: #4f46e5; outline: none; }
+        .input-group input, .input-group select, .input-group textarea { width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 14px; font-size: 16px; transition: 0.3s; background: white; }
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus { border-color: #4f46e5; outline: none; }
         .btn { background: #4f46e5; color: white; border: none; padding: 14px; width: 100%; border-radius: 14px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; }
         .btn:hover { background: #4338ca; transform: scale(0.98); }
         .result-box { background: #f8fafc; padding: 18px; border-radius: 16px; margin-top: 20px; text-align: center; border: 2px dashed #cbd5e0; }
         .result-box span { font-size: 26px; font-weight: 800; color: #4f46e5; }
-        .ad-place { min-height: 80px; background: #f1f5f9; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #94a3b8; margin: 20px 0; border: 1px dashed #cbd5e0; }
+        .result-box .sub-info { font-size: 14px; color: #64748b; margin-top: 8px; }
+        .ad-place { min-height: 80px; background: #f1f5f9; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #94a3b8; margin: 20px 0; border: 1px dashed #cbd5e0; font-size: 14px; }
         .footer { text-align: center; color: #94a3b8; font-size: 12px; margin-top: 20px; }
+        @media (max-width: 600px) { .container { padding: 18px; } .tabs button { font-size: 12px; padding: 8px 12px; } }
     </style>
 </head>
 <body>
@@ -43,36 +46,91 @@
 
     <!-- الأداة 1: النسبة المئوية -->
     <div id="tab1" class="tool active">
-        <div class="input-group"><label>الرقم الجزئي</label><input type="number" id="p_part" placeholder="مثال: 50"></div>
-        <div class="input-group"><label>الرقم الكلي</label><input type="number" id="p_total" placeholder="مثال: 200"></div>
+        <div class="input-group"><label>🔢 الرقم الجزئي</label><input type="number" id="p_part" placeholder="مثال: 50"></div>
+        <div class="input-group"><label>📊 الرقم الكلي</label><input type="number" id="p_total" placeholder="مثال: 200"></div>
         <button class="btn" onclick="calcPercent()">احسب النسبة</button>
         <div class="result-box">الناتج: <span id="p_result">0%</span></div>
     </div>
 
     <!-- الأداة 2: عداد النص -->
     <div id="tab2" class="tool">
-        <div class="input-group"><label>أدخل النص هنا</label><textarea id="text_area" rows="4" style="width:100%; padding:12px; border-radius:14px; border:2px solid #e2e8f0;" placeholder="اكتب أو الصق النص..."></textarea></div>
+        <div class="input-group"><label>✍️ أدخل النص هنا</label><textarea id="text_area" rows="4" style="width:100%; padding:12px; border-radius:14px; border:2px solid #e2e8f0; font-size:16px;" placeholder="اكتب أو الصق النص..."></textarea></div>
         <button class="btn" onclick="countText()">احسب الحروف والكلمات</button>
         <div class="result-box">عدد الحروف: <span id="char_count">0</span> | عدد الكلمات: <span id="word_count">0</span></div>
     </div>
 
-    <!-- الأداة 3: محول العملات (نسبي) -->
+    <!-- الأداة 3: محول العملات (جميع العملات) -->
     <div id="tab3" class="tool">
-        <div class="input-group"><label>المبلغ بالدولار ($)</label><input type="number" id="usd_val" placeholder="مثال: 100"></div>
-        <button class="btn" onclick="convertCurrency()">حوّل إلى ريال / درهم</button>
-        <div class="result-box">🇸🇦 ريال سعودي: <span id="sar_result">0</span> | 🇦🇪 درهم إماراتي: <span id="aed_result">0</span></div>
+        <div class="input-group"><label>💰 المبلغ</label><input type="number" id="amount" placeholder="مثال: 100" value="1"></div>
+        <div class="input-group"><label>🇺🇳 من العملة (اكتب الرمز)</label><input type="text" id="from_currency" placeholder="مثال: USD, SAR, EGP" value="USD" list="currency_list"></div>
+        <div class="input-group"><label>🇺🇳 إلى العملة (اكتب الرمز)</label><input type="text" id="to_currency" placeholder="مثال: AED, EUR, JPY" value="SAR" list="currency_list"></div>
+        <button class="btn" onclick="convertCurrencyLive()">🔄 حوّل الآن</button>
+        <div class="result-box" id="currency_result">
+            الناتج: <span id="converted_amount">0.00</span>
+            <div class="sub-info" id="rate_info"></div>
+        </div>
+        <!-- قائمة الاقتراحات لأشهر العملات (مع إمكانية كتابة أي رمز آخر) -->
+        <datalist id="currency_list">
+            <option value="USD">🇺🇸 دولار أمريكي</option>
+            <option value="EUR">🇪🇺 يورو</option>
+            <option value="GBP">🇬🇧 جنيه إسترليني</option>
+            <option value="SAR">🇸🇦 ريال سعودي</option>
+            <option value="AED">🇦🇪 درهم إماراتي</option>
+            <option value="KWD">🇰🇼 دينار كويتي</option>
+            <option value="BHD">🇧🇭 دينار بحريني</option>
+            <option value="QAR">🇶🇦 ريال قطري</option>
+            <option value="OMR">🇴🇲 ريال عماني</option>
+            <option value="EGP">🇪🇬 جنيه مصري</option>
+            <option value="JOD">🇯🇴 دينار أردني</option>
+            <option value="MAD">🇲🇦 درهم مغربي</option>
+            <option value="DZD">🇩🇿 دينار جزائري</option>
+            <option value="TND">🇹🇳 دينار تونسي</option>
+            <option value="IQD">🇮🇶 دينار عراقي</option>
+            <option value="YER">🇾🇪 ريال يمني</option>
+            <option value="SYP">🇸🇾 ليرة سورية</option>
+            <option value="LBP">🇱🇧 ليرة لبنانية</option>
+            <option value="ILS">🇮🇱 شيكل إسرائيلي</option>
+            <option value="TRY">🇹🇷 ليرة تركية</option>
+            <option value="IRR">🇮🇷 ريال إيراني</option>
+            <option value="INR">🇮🇳 روبية هندية</option>
+            <option value="PKR">🇵🇰 روبية باكستانية</option>
+            <option value="CNY">🇨🇳 يوان صيني</option>
+            <option value="JPY">🇯🇵 ين ياباني</option>
+            <option value="KRW">🇰🇷 وون كوري</option>
+            <option value="RUB">🇷🇺 روبل روسي</option>
+            <option value="AUD">🇦🇺 دولار أسترالي</option>
+            <option value="CAD">🇨🇦 دولار كندي</option>
+            <option value="CHF">🇨🇭 فرنك سويسري</option>
+            <option value="BRL">🇧🇷 ريال برازيلي</option>
+            <option value="ZAR">🇿🇦 راند جنوب أفريقي</option>
+            <option value="MYR">🇲🇾 رينغيت ماليزي</option>
+            <option value="SGD">🇸🇬 دولار سنغافوري</option>
+            <option value="HKD">🇭🇰 دولار هونغ كونغ</option>
+            <option value="SEK">🇸🇪 كرونة سويدية</option>
+            <option value="NOK">🇳🇴 كرونة نرويجية</option>
+            <option value="DKK">🇩🇰 كرونة دنماركية</option>
+            <option value="THB">🇹🇭 باهت تايلندي</option>
+            <option value="IDR">🇮🇩 روبية إندونيسية</option>
+            <option value="NGN">🇳🇬 نايرا نيجيري</option>
+            <option value="VND">🇻🇳 دونغ فيتنامي</option>
+            <option value="PHP">🇵🇭 بيسو فلبيني</option>
+            <option value="PLN">🇵🇱 زلوتي بولندي</option>
+            <option value="CZK">🇨🇿 كرونة تشيكية</option>
+            <option value="HUF">🇭🇺 فورنت مجري</option>
+            <option value="MXN">🇲🇽 بيزو مكسيكي</option>
+        </datalist>
     </div>
 
     <!-- الأداة 4: مولد كلمات المرور -->
     <div id="tab4" class="tool">
-        <div class="input-group"><label>طول كلمة المرور (مثلاً 12)</label><input type="number" id="pass_len" value="12"></div>
+        <div class="input-group"><label>🔐 طول كلمة المرور (مثلاً 12)</label><input type="number" id="pass_len" value="12" min="4" max="32"></div>
         <button class="btn" onclick="genPassword()">أنشئ كلمة مرور</button>
         <div class="result-box">كلمة المرور: <span id="pass_result">اضغط لإنشاء</span></div>
     </div>
 
     <!-- الأداة 5: محول الطول -->
     <div id="tab5" class="tool">
-        <div class="input-group"><label>القيمة بالمتر</label><input type="number" id="meter_val" placeholder="مثال: 5"></div>
+        <div class="input-group"><label>📏 القيمة بالمتر</label><input type="number" id="meter_val" placeholder="مثال: 5" step="any"></div>
         <button class="btn" onclick="convertLength()">حوّل إلى قدم وبوصة</button>
         <div class="result-box">القدم: <span id="feet_result">0</span> | البوصة: <span id="inch_result">0</span></div>
     </div>
@@ -82,42 +140,85 @@
 </div>
 
 <script>
-    // التبديل بين الأدوات
+    // تبديل الأداة
     function showTool(id) {
         document.querySelectorAll('.tool').forEach(el => el.classList.remove('active'));
         document.querySelectorAll('.tabs button').forEach(el => el.classList.remove('active'));
         document.getElementById(id).classList.add('active');
-        event.target.classList.add('active');
+        // نحدد الزر الفعال
+        let buttons = document.querySelectorAll('.tabs button');
+        let ids = ['tab1','tab2','tab3','tab4','tab5'];
+        let idx = ids.indexOf(id);
+        if (idx !== -1) buttons[idx].classList.add('active');
     }
 
     // 1. النسبة المئوية
     function calcPercent() {
         let part = parseFloat(document.getElementById('p_part').value);
         let total = parseFloat(document.getElementById('p_total').value);
-        if (!total || total===0) { document.getElementById('p_result').innerText = 'خطأ'; return; }
-        document.getElementById('p_result').innerText = ((part/total)*100).toFixed(2) + '%';
+        if (!total || total === 0) { document.getElementById('p_result').innerText = 'خطأ (القسمة على صفر)'; return; }
+        if (isNaN(part) || isNaN(total)) { document.getElementById('p_result').innerText = 'أدخل أرقاماً'; return; }
+        document.getElementById('p_result').innerText = ((part / total) * 100).toFixed(2) + '%';
     }
 
     // 2. عداد النص
     function countText() {
         let txt = document.getElementById('text_area').value;
         document.getElementById('char_count').innerText = txt.length;
-        document.getElementById('word_count').innerText = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+        let words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+        document.getElementById('word_count').innerText = words;
     }
 
-    // 3. محول عملات (سعر تقريبي ثابت للتوضيح)
-    function convertCurrency() {
-        let usd = parseFloat(document.getElementById('usd_val').value) || 0;
-        document.getElementById('sar_result').innerText = (usd * 3.75).toFixed(2);
-        document.getElementById('aed_result').innerText = (usd * 3.67).toFixed(2);
+    // 3. محول العملات (جميع العملات)
+    async function convertCurrencyLive() {
+        let amount = parseFloat(document.getElementById('amount').value) || 1;
+        let from = document.getElementById('from_currency').value.toUpperCase().trim();
+        let to = document.getElementById('to_currency').value.toUpperCase().trim();
+        let resultSpan = document.getElementById('converted_amount');
+        let rateInfo = document.getElementById('rate_info');
+
+        if (!from || !to) {
+            resultSpan.innerText = '⚠️ أدخل رمز العملة';
+            rateInfo.innerText = 'مثل: USD, SAR, EGP';
+            return;
+        }
+
+        resultSpan.innerText = '⏳ جاري التحميل...';
+        rateInfo.innerText = '';
+
+        try {
+            let response = await fetch(`https://api.frankfurter.app/latest?from=${from}&to=${to}`);
+            if (!response.ok) throw new Error('رمز غير صحيح');
+            let data = await response.json();
+            let rate = data.rates[to];
+            let converted = amount * rate;
+            resultSpan.innerText = converted.toFixed(2) + ' ' + to;
+            rateInfo.innerText = `سعر الصرف: 1 ${from} = ${rate.toFixed(4)} ${to}`;
+        } catch (error) {
+            // أسعار احتياطية تقريبية لبعض العملات
+            let fallbackRates = { USD: 1, EUR: 0.85, GBP: 0.73, SAR: 3.75, AED: 3.67, KWD: 0.31, BHD: 0.38, QAR: 3.64, OMR: 0.38, EGP: 15.7, JOD: 0.71, MAD: 9.8, DZD: 134, TND: 3.1, IQD: 1310, YER: 250, SYP: 2500, LBP: 1500, ILS: 3.7, TRY: 33.5, IRR: 42000, INR: 83, PKR: 278, CNY: 7.2, JPY: 148, KRW: 1370, RUB: 91, AUD: 1.5, CAD: 1.36, CHF: 0.87, BRL: 5.2, ZAR: 18.2, MYR: 4.4, SGD: 1.33, HKD: 7.8, SEK: 10.5, NOK: 10.8, DKK: 6.6, THB: 35, IDR: 15500, NGN: 1600, VND: 25000, PHP: 56, PLN: 4.0, CZK: 23, HUF: 360, MXN: 17 };
+            if (fallbackRates[from] && fallbackRates[to]) {
+                let fallbackRate = fallbackRates[to] / fallbackRates[from];
+                let fallbackConverted = amount * fallbackRate;
+                resultSpan.innerText = fallbackConverted.toFixed(2) + ' ' + to + ' (تقريبي)';
+                rateInfo.innerText = '⚠️ تم استخدام سعر تقريبي (راجع اتصالك)';
+            } else {
+                resultSpan.innerText = '⚠️ خطأ في الرمز أو الاتصال';
+                rateInfo.innerText = 'تأكد من صحة الرمز (مثل USD) واتصال الإنترنت';
+            }
+        }
     }
 
-    // 4. مولد كلمات مرور
+    // 4. مولد كلمات المرور
     function genPassword() {
         let len = parseInt(document.getElementById('pass_len').value) || 12;
-        let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()';
+        if (len < 4) len = 4;
+        if (len > 32) len = 32;
+        let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=';
         let pass = '';
-        for (let i=0; i<len; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
+        for (let i = 0; i < len; i++) {
+            pass += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
         document.getElementById('pass_result').innerText = pass;
     }
 
