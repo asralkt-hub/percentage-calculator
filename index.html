@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة النسبة المئوية</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #f0f4f8; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .container { background: white; max-width: 500px; width: 100%; padding: 30px; border-radius: 24px; box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+        h1 { font-size: 24px; color: #1a202c; margin-bottom: 8px; }
+        .sub { color: #718096; font-size: 14px; margin-bottom: 25px; }
+        .tab { display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap; }
+        .tab button { flex: 1; padding: 10px; border: 2px solid #e2e8f0; background: white; border-radius: 12px; font-weight: bold; cursor: pointer; }
+        .tab button.active { border-color: #4f46e5; background: #eef2ff; color: #4f46e5; }
+        .calc-box { display: block; }
+        .calc-box.hidden { display: none; }
+        .input-group { margin-bottom: 18px; }
+        .input-group label { display: block; font-size: 14px; font-weight: 600; color: #2d3748; margin-bottom: 6px; }
+        .input-group input { width: 100%; padding: 14px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 18px; }
+        .input-group input:focus { border-color: #4f46e5; outline: none; }
+        .result-box { background: #f7fafc; padding: 18px; border-radius: 12px; margin: 20px 0; text-align: center; border: 2px dashed #cbd5e0; }
+        .result-box span { font-size: 28px; font-weight: 800; color: #4f46e5; }
+        .calc-btn { width: 100%; padding: 16px; background: #4f46e5; color: white; border: none; border-radius: 14px; font-size: 18px; font-weight: bold; cursor: pointer; }
+        .calc-btn:hover { background: #4338ca; }
+        .footer-ad { margin-top: 30px; padding: 15px; background: #f8fafc; border-radius: 12px; text-align: center; color: #a0aec0; font-size: 12px; }
+        .adsense-placeholder { min-height: 90px; background: #f1f5f9; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #94a3b8; margin: 15px 0; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🧮 حاسبة النسبة المئوية</h1>
+    <p class="sub">احسب النسبة المئوية بسهولة وسرعة</p>
+    <div class="tab">
+        <button class="active" onclick="showTab('tab1')">نسبة رقم</button>
+        <button onclick="showTab('tab2')">قيمة النسبة</button>
+        <button onclick="showTab('tab3')">الرقم الأصلي</button>
+    </div>
+    <div id="tab1" class="calc-box">
+        <div class="input-group"><label>🔢 الرقم الجزئي</label><input type="number" id="num1_part" placeholder="مثال: 50"></div>
+        <div class="input-group"><label>📊 الرقم الكلي</label><input type="number" id="num1_total" placeholder="مثال: 200"></div>
+        <button class="calc-btn" onclick="calcPercentage()">احسب النسبة المئوية</button>
+        <div class="result-box">الناتج: <span id="result1">0%</span></div>
+    </div>
+    <div id="tab2" class="calc-box hidden">
+        <div class="input-group"><label>🔢 النسبة المئوية (%)</label><input type="number" id="num2_percent" placeholder="مثال: 25"></div>
+        <div class="input-group"><label>📊 الرقم الكلي</label><input type="number" id="num2_total" placeholder="مثال: 200"></div>
+        <button class="calc-btn" onclick="calcValue()">احسب القيمة</button>
+        <div class="result-box">الناتج: <span id="result2">0</span></div>
+    </div>
+    <div id="tab3" class="calc-box hidden">
+        <div class="input-group"><label>🔢 النسبة المئوية (%)</label><input type="number" id="num3_percent" placeholder="مثال: 25"></div>
+        <div class="input-group"><label>📊 القيمة الناتجة</label><input type="number" id="num3_value" placeholder="مثال: 50"></div>
+        <button class="calc-btn" onclick="calcOriginal()">احسب الرقم الأصلي</button>
+        <div class="result-box">الناتج: <span id="result3">0</span></div>
+    </div>
+    <div class="adsense-placeholder">📢 سيظهر هنا إعلان AdSense (بعد قبول الطلب)</div>
+    <div class="footer-ad">أداة مجانية 100% - استخدمها يومياً</div>
+</div>
+<script>
+    function showTab(tabId) {
+        document.querySelectorAll('.calc-box').forEach(el => el.classList.add('hidden'));
+        document.getElementById(tabId).classList.remove('hidden');
+        document.querySelectorAll('.tab button').forEach(el => el.classList.remove('active'));
+        event.target.classList.add('active');
+        document.querySelectorAll('.result-box span').forEach(el => el.innerText = '0');
+    }
+    function calcPercentage() {
+        let part = parseFloat(document.getElementById('num1_part').value);
+        let total = parseFloat(document.getElementById('num1_total').value);
+        if (!total || total === 0) { document.getElementById('result1').innerText = 'خطأ (القسمة على صفر)'; return; }
+        if (isNaN(part) || isNaN(total)) { document.getElementById('result1').innerText = 'أدخل أرقاماً صحيحة'; return; }
+        document.getElementById('result1').innerText = ((part / total) * 100).toFixed(2) + '%';
+    }
+    function calcValue() {
+        let percent = parseFloat(document.getElementById('num2_percent').value);
+        let total = parseFloat(document.getElementById('num2_total').value);
+        if (isNaN(percent) || isNaN(total)) { document.getElementById('result2').innerText = 'أدخل أرقاماً صحيحة'; return; }
+        document.getElementById('result2').innerText = ((percent * total) / 100).toFixed(2);
+    }
+    function calcOriginal() {
+        let percent = parseFloat(document.getElementById('num3_percent').value);
+        let value = parseFloat(document.getElementById('num3_value').value);
+        if (!percent || percent === 0) { document.getElementById('result3').innerText = 'خطأ (القسمة على صفر)'; return; }
+        if (isNaN(percent) || isNaN(value)) { document.getElementById('result3').innerText = 'أدخل أرقاماً صحيحة'; return; }
+        document.getElementById('result3').innerText = ((value / percent) * 100).toFixed(2);
+    }
+</script>
+</body>
+</html>
