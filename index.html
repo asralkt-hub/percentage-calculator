@@ -3,87 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>حاسبة النسبة المئوية</title>
+    <title>بوابة الأدوات الذكية - مجموعة أدوات مجانية</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { background: #f0f4f8; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
-        .container { background: white; max-width: 500px; width: 100%; padding: 30px; border-radius: 24px; box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
-        h1 { font-size: 24px; color: #1a202c; margin-bottom: 8px; }
-        .sub { color: #718096; font-size: 14px; margin-bottom: 25px; }
-        .tab { display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap; }
-        .tab button { flex: 1; padding: 10px; border: 2px solid #e2e8f0; background: white; border-radius: 12px; font-weight: bold; cursor: pointer; }
-        .tab button.active { border-color: #4f46e5; background: #eef2ff; color: #4f46e5; }
-        .calc-box { display: block; }
-        .calc-box.hidden { display: none; }
-        .input-group { margin-bottom: 18px; }
-        .input-group label { display: block; font-size: 14px; font-weight: 600; color: #2d3748; margin-bottom: 6px; }
-        .input-group input { width: 100%; padding: 14px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 18px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background: #f4f6f9; padding: 20px; direction: rtl; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 25px; border-radius: 28px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
+        h1 { font-size: 28px; color: #1e293b; border-right: 5px solid #4f46e5; padding-right: 15px; margin-bottom: 10px; }
+        .sub { color: #64748b; margin-bottom: 25px; font-size: 15px; }
+        .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; }
+        .tabs button { padding: 10px 18px; border: none; border-radius: 40px; background: #f1f5f9; color: #334155; font-weight: 600; cursor: pointer; transition: 0.3s; font-size: 14px; }
+        .tabs button.active { background: #4f46e5; color: white; box-shadow: 0 4px 10px rgba(79,70,229,0.3); }
+        .tool { display: none; animation: fade 0.3s ease; }
+        .tool.active { display: block; }
+        @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; font-weight: 600; color: #0f172a; margin-bottom: 5px; font-size: 14px; }
+        .input-group input, .input-group select { width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 14px; font-size: 16px; transition: 0.3s; }
         .input-group input:focus { border-color: #4f46e5; outline: none; }
-        .result-box { background: #f7fafc; padding: 18px; border-radius: 12px; margin: 20px 0; text-align: center; border: 2px dashed #cbd5e0; }
-        .result-box span { font-size: 28px; font-weight: 800; color: #4f46e5; }
-        .calc-btn { width: 100%; padding: 16px; background: #4f46e5; color: white; border: none; border-radius: 14px; font-size: 18px; font-weight: bold; cursor: pointer; }
-        .calc-btn:hover { background: #4338ca; }
-        .footer-ad { margin-top: 30px; padding: 15px; background: #f8fafc; border-radius: 12px; text-align: center; color: #a0aec0; font-size: 12px; }
-        .adsense-placeholder { min-height: 90px; background: #f1f5f9; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #94a3b8; margin: 15px 0; }
+        .btn { background: #4f46e5; color: white; border: none; padding: 14px; width: 100%; border-radius: 14px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn:hover { background: #4338ca; transform: scale(0.98); }
+        .result-box { background: #f8fafc; padding: 18px; border-radius: 16px; margin-top: 20px; text-align: center; border: 2px dashed #cbd5e0; }
+        .result-box span { font-size: 26px; font-weight: 800; color: #4f46e5; }
+        .ad-place { min-height: 80px; background: #f1f5f9; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #94a3b8; margin: 20px 0; border: 1px dashed #cbd5e0; }
+        .footer { text-align: center; color: #94a3b8; font-size: 12px; margin-top: 20px; }
     </style>
 </head>
 <body>
 <div class="container">
-    <h1>🧮 حاسبة النسبة المئوية</h1>
-    <p class="sub">احسب النسبة المئوية بسهولة وسرعة</p>
-    <div class="tab">
-        <button class="active" onclick="showTab('tab1')">نسبة رقم</button>
-        <button onclick="showTab('tab2')">قيمة النسبة</button>
-        <button onclick="showTab('tab3')">الرقم الأصلي</button>
+    <h1>🧰 بوابة الأدوات الذكية</h1>
+    <p class="sub">5 أدوات مجانية في مكان واحد لخدمتك اليومية</p>
+
+    <div class="tabs">
+        <button class="active" onclick="showTool('tab1')">📊 نسبة مئوية</button>
+        <button onclick="showTool('tab2')">🔤 عداد النص</button>
+        <button onclick="showTool('tab3')">💱 محول عملات</button>
+        <button onclick="showTool('tab4')">🔑 مولد كلمات</button>
+        <button onclick="showTool('tab5')">📏 محول طول</button>
     </div>
-    <div id="tab1" class="calc-box">
-        <div class="input-group"><label>🔢 الرقم الجزئي</label><input type="number" id="num1_part" placeholder="مثال: 50"></div>
-        <div class="input-group"><label>📊 الرقم الكلي</label><input type="number" id="num1_total" placeholder="مثال: 200"></div>
-        <button class="calc-btn" onclick="calcPercentage()">احسب النسبة المئوية</button>
-        <div class="result-box">الناتج: <span id="result1">0%</span></div>
+
+    <!-- الأداة 1: النسبة المئوية -->
+    <div id="tab1" class="tool active">
+        <div class="input-group"><label>الرقم الجزئي</label><input type="number" id="p_part" placeholder="مثال: 50"></div>
+        <div class="input-group"><label>الرقم الكلي</label><input type="number" id="p_total" placeholder="مثال: 200"></div>
+        <button class="btn" onclick="calcPercent()">احسب النسبة</button>
+        <div class="result-box">الناتج: <span id="p_result">0%</span></div>
     </div>
-    <div id="tab2" class="calc-box hidden">
-        <div class="input-group"><label>🔢 النسبة المئوية (%)</label><input type="number" id="num2_percent" placeholder="مثال: 25"></div>
-        <div class="input-group"><label>📊 الرقم الكلي</label><input type="number" id="num2_total" placeholder="مثال: 200"></div>
-        <button class="calc-btn" onclick="calcValue()">احسب القيمة</button>
-        <div class="result-box">الناتج: <span id="result2">0</span></div>
+
+    <!-- الأداة 2: عداد النص -->
+    <div id="tab2" class="tool">
+        <div class="input-group"><label>أدخل النص هنا</label><textarea id="text_area" rows="4" style="width:100%; padding:12px; border-radius:14px; border:2px solid #e2e8f0;" placeholder="اكتب أو الصق النص..."></textarea></div>
+        <button class="btn" onclick="countText()">احسب الحروف والكلمات</button>
+        <div class="result-box">عدد الحروف: <span id="char_count">0</span> | عدد الكلمات: <span id="word_count">0</span></div>
     </div>
-    <div id="tab3" class="calc-box hidden">
-        <div class="input-group"><label>🔢 النسبة المئوية (%)</label><input type="number" id="num3_percent" placeholder="مثال: 25"></div>
-        <div class="input-group"><label>📊 القيمة الناتجة</label><input type="number" id="num3_value" placeholder="مثال: 50"></div>
-        <button class="calc-btn" onclick="calcOriginal()">احسب الرقم الأصلي</button>
-        <div class="result-box">الناتج: <span id="result3">0</span></div>
+
+    <!-- الأداة 3: محول العملات (نسبي) -->
+    <div id="tab3" class="tool">
+        <div class="input-group"><label>المبلغ بالدولار ($)</label><input type="number" id="usd_val" placeholder="مثال: 100"></div>
+        <button class="btn" onclick="convertCurrency()">حوّل إلى ريال / درهم</button>
+        <div class="result-box">🇸🇦 ريال سعودي: <span id="sar_result">0</span> | 🇦🇪 درهم إماراتي: <span id="aed_result">0</span></div>
     </div>
-    <div class="adsense-placeholder">📢 سيظهر هنا إعلان AdSense (بعد قبول الطلب)</div>
-    <div class="footer-ad">أداة مجانية 100% - استخدمها يومياً</div>
+
+    <!-- الأداة 4: مولد كلمات المرور -->
+    <div id="tab4" class="tool">
+        <div class="input-group"><label>طول كلمة المرور (مثلاً 12)</label><input type="number" id="pass_len" value="12"></div>
+        <button class="btn" onclick="genPassword()">أنشئ كلمة مرور</button>
+        <div class="result-box">كلمة المرور: <span id="pass_result">اضغط لإنشاء</span></div>
+    </div>
+
+    <!-- الأداة 5: محول الطول -->
+    <div id="tab5" class="tool">
+        <div class="input-group"><label>القيمة بالمتر</label><input type="number" id="meter_val" placeholder="مثال: 5"></div>
+        <button class="btn" onclick="convertLength()">حوّل إلى قدم وبوصة</button>
+        <div class="result-box">القدم: <span id="feet_result">0</span> | البوصة: <span id="inch_result">0</span></div>
+    </div>
+
+    <div class="ad-place">📢 مساحة إعلانات AdSense (ستظهر بعد التفعيل)</div>
+    <div class="footer">جميع الأدوات مجانية - استخدمها يومياً</div>
 </div>
+
 <script>
-    function showTab(tabId) {
-        document.querySelectorAll('.calc-box').forEach(el => el.classList.add('hidden'));
-        document.getElementById(tabId).classList.remove('hidden');
-        document.querySelectorAll('.tab button').forEach(el => el.classList.remove('active'));
+    // التبديل بين الأدوات
+    function showTool(id) {
+        document.querySelectorAll('.tool').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tabs button').forEach(el => el.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
         event.target.classList.add('active');
-        document.querySelectorAll('.result-box span').forEach(el => el.innerText = '0');
     }
-    function calcPercentage() {
-        let part = parseFloat(document.getElementById('num1_part').value);
-        let total = parseFloat(document.getElementById('num1_total').value);
-        if (!total || total === 0) { document.getElementById('result1').innerText = 'خطأ (القسمة على صفر)'; return; }
-        if (isNaN(part) || isNaN(total)) { document.getElementById('result1').innerText = 'أدخل أرقاماً صحيحة'; return; }
-        document.getElementById('result1').innerText = ((part / total) * 100).toFixed(2) + '%';
+
+    // 1. النسبة المئوية
+    function calcPercent() {
+        let part = parseFloat(document.getElementById('p_part').value);
+        let total = parseFloat(document.getElementById('p_total').value);
+        if (!total || total===0) { document.getElementById('p_result').innerText = 'خطأ'; return; }
+        document.getElementById('p_result').innerText = ((part/total)*100).toFixed(2) + '%';
     }
-    function calcValue() {
-        let percent = parseFloat(document.getElementById('num2_percent').value);
-        let total = parseFloat(document.getElementById('num2_total').value);
-        if (isNaN(percent) || isNaN(total)) { document.getElementById('result2').innerText = 'أدخل أرقاماً صحيحة'; return; }
-        document.getElementById('result2').innerText = ((percent * total) / 100).toFixed(2);
+
+    // 2. عداد النص
+    function countText() {
+        let txt = document.getElementById('text_area').value;
+        document.getElementById('char_count').innerText = txt.length;
+        document.getElementById('word_count').innerText = txt.trim() ? txt.trim().split(/\s+/).length : 0;
     }
-    function calcOriginal() {
-        let percent = parseFloat(document.getElementById('num3_percent').value);
-        let value = parseFloat(document.getElementById('num3_value').value);
-        if (!percent || percent === 0) { document.getElementById('result3').innerText = 'خطأ (القسمة على صفر)'; return; }
-        if (isNaN(percent) || isNaN(value)) { document.getElementById('result3').innerText = 'أدخل أرقاماً صحيحة'; return; }
-        document.getElementById('result3').innerText = ((value / percent) * 100).toFixed(2);
+
+    // 3. محول عملات (سعر تقريبي ثابت للتوضيح)
+    function convertCurrency() {
+        let usd = parseFloat(document.getElementById('usd_val').value) || 0;
+        document.getElementById('sar_result').innerText = (usd * 3.75).toFixed(2);
+        document.getElementById('aed_result').innerText = (usd * 3.67).toFixed(2);
+    }
+
+    // 4. مولد كلمات مرور
+    function genPassword() {
+        let len = parseInt(document.getElementById('pass_len').value) || 12;
+        let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()';
+        let pass = '';
+        for (let i=0; i<len; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
+        document.getElementById('pass_result').innerText = pass;
+    }
+
+    // 5. محول الطول
+    function convertLength() {
+        let m = parseFloat(document.getElementById('meter_val').value) || 0;
+        document.getElementById('feet_result').innerText = (m * 3.28084).toFixed(2);
+        document.getElementById('inch_result').innerText = (m * 39.3701).toFixed(2);
     }
 </script>
 </body>
